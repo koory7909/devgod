@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""
+에피소드 JSON 하나로 유튜브 쇼츠 영상(1080x1920) + 썸네일 + 업로드용 메타데이터를 만든다.
+TTS 없이 자막(텍스트 애니메이션) + 직접 합성한 배경음으로 구성 → 저작권 문제 없음.
+
+사용법:
+    python3 make_video.py episodes/ep001_money_rules.json
+결과:
+    output/<에피소드id>/video.mp4, thumbnail.png, metadata.json
+"""
+import json
+import math
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent
+FONT_DIR = ROOT / "fonts"
+W, H = 1080, 1920
+FPS = 30
+
+THEMES = {
+    "money": {"bg1": (12, 20, 38), "bg2": (6, 60, 70), "accent": (255, 200, 40), "text": (255, 255, 255), "sub": (170, 200, 215)},
+    "dark":  {"bg1": (16, 16, 22), "bg2": (55, 20, 70), "accent": (255, 90, 120), "text": (255, 255, 255), "sub": (200, 190, 215)},
+    "fresh": {"bg1": (10, 40, 35), "bg2": (20, 90, 60), "accent": (140, 255, 170), "text": (255, 255, 255), "sub": (190, 225, 205)},
+}
+
+_font_cache = {}
+
+
+def font(weight, size):
+    key = (weight, size)
+    if key not in _font_cache:
+        _font_cache[key] = ImageFont.truetype(str(FONT_DIR / f"NotoSansKR-{weight}.otf"), size)
+    return _font_cache[key]
+
+
+# ---------- 유틸 ----------
+def ease_out(t):
+    t = max(0.0, min(1.0, t))
+    return 1 - (1 - t) ** 3
+
+
+def wrap(draw, text, fnt, max_w):
+    """한글은 글자 단위, 공백 우선으로 줄바꿈. '\n'은 강제 줄바꿈."""
+    lines = []
+    for para in text.split("\n"):
+        cur = ""
+        for word in para.split(" "):
+            trial = (cur + " " + word).strip()
+            if draw.textlength(trial, font=fnt) <= max_w:
+                cur = trial
+                continue
+            if cur:
+                lines.append(cur)
+            cur = ""
+            for ch in word:  # 단어 자체가 길면 글자 단위로 자름
+                if draw.textlength(cur + ch, font=fnt) <= max_w:
+                    cur += ch
+                else:
+                    lines.append(cur)
+                    cur = ch
+        lines.append(cur)
+    return lines
+
+
+def make_background(theme):
+    """세로 그라디언트 + 은은한 원형 광원. 한 번만 만들고 재사용."""
+    y = np.linspace(0, 1, H)[:, None]
+    c1, c2 = np.array(theme["bg1"]), np.array(theme["bg2"])
+    grad = (c1 * (1 - y) + c2 * y)[:, None, :].repeat(W, axis=1)
+    yy, xx = np.mgrid[0:H, 0:W]
+    glow = np.exp(-(((xx - W * 0.8) ** 2) + ((yy - H * 0.2) ** 2)) / (2 * 420 ** 2))
+    grad = grad + glow[..., None] * np.array(theme["accent"]) * 0.18
+    return Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), "RGB")
+
+
+def draw_text_block(draw, lines, fnt, y, color, fill_alpha=1.0, center=True, x=90, line_gap=1.28):
+    size = fnt.size
+    for ln in lines:
+        w = draw.textlength(ln, font=fnt)
+        tx = (W - w) / 2 if center else x
+        col = tuple(int(c * fill_alpha) for c in color)
+        draw.text((tx, y), ln, font=fnt, fill=col, stroke_width=0)
+        y += int(size * line_gap)
+    return y
+
+
+# ---------- 장면 렌더링 ----------
+def render_scene(base, scene, t, dur, theme, idx, total, ep):
+    """t: 장면 시작 후 경과 초. 장면 하나의 한 프레임을 그린다."""
+    img = base.copy()
+    d = ImageDraw.Draw(img)
+    acc, txt, sub = theme["accent"], theme["text"], theme["sub"]
+    kind = scene.get("type", "point")
+
+    # 상단 채널 라벨 + 진행 바
+    d.text((90, 150), ep.get("channel_label", ""), font=font("Bold", 40), fill=sub)
+    bar_y = 225
+    d.rounded_rectangle((90, bar_y, W - 90, bar_y + 10), 5, fill=(255, 255, 255, 40) if False else tuple(int(c * 0.35) for c in sub))
+    prog = (idx + min(t / dur, 1)) / total
+    d.rounded_rectangle((90, bar_y, 90 + int((W - 180) * prog), bar_y + 10), 5, fill=acc)
+
+    a = ease_out(t / 0.5)  # 등장 애니메이션 진행도
+    slide = int((1 - a) * 80)
+
+    if kind == "hook":
+        f = font("Black", 112)
+        lines = wrap(d, scene["title"], f, W - 160)
+        block_h = len(lines) * int(f.size * 1.25)
+        y = (H - block_h) // 2 - 120 + slide
+        # 강조 단어는 accent 색
+        for ln in lines:
+            w = d.textlength(ln, font=f)
+            col = acc if scene.get("highlight") and scene["highlight"] in ln else txt
+            col = tuple(int(c * a) for c in col)
+            d.text(((W - w) / 2, y), ln, font=f, fill=col)
+            y += int(f.size * 1.25)
+        if scene.get("body"):
+            a2 = ease_out((t - 0.6) / 0.5)
+            fb = font("Medium", 54)
+            draw_text_block(d, wrap(d, scene["body"], fb, W - 200), fb, y + 50, sub, a2)
+
+    elif kind == "point":
+        # 번호 배지
+        num = scene.get("num")
+        y0 = 560 + slide
+        if num is not None:
+            r = 85
+            cx = W // 2
+            d.ellipse((cx - r, y0 - r, cx + r, y0 + r), fill=tuple(int(c * a) for c in acc))
+            fn = font("Black", 100)
+            s = str(num)
+            d.text((cx - d.textlength(s, font=fn) / 2, y0 - 72), s, font=fn, fill=theme["bg1"])
+        ft = font("Black", 96)
+        y = draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, y0 + 150, txt, a)
+        # 본문은 0.5초 뒤 한 줄씩 등장
+        fb = font("Medium", 56)
+        blines = wrap(d, scene.get("body", ""), fb, W - 200)
+        y += 50
+        for i, ln in enumerate(blines):
+            al = ease_out((t - 0.5 - i * 0.25) / 0.4)
+            if al <= 0:
+                break
+            w = d.textlength(ln, font=fb)
+            d.text(((W - w) / 2, y + int((1 - al) * 30)), ln, font=fb, fill=tuple(int(c * al) for c in sub))
+            y += int(fb.size * 1.4)
+        # 핵심 숫자/키워드 박스
+        if scene.get("stat"):
+            al = ease_out((t - 1.2) / 0.5)
+            if al > 0:
+                fs = font("Black", 72)
+                s = scene["stat"]
+                sw = d.textlength(s, font=fs)
+                bx, by = (W - sw) / 2 - 40, y + 60
+                d.rounded_rectangle((bx, by, bx + sw + 80, by + 120), 24, outline=tuple(int(c * al) for c in acc), width=6)
+                d.text((bx + 40, by + 14), s, font=fs, fill=tuple(int(c * al) for c in acc))
+
+    elif kind == "outro":
+        ft = font("Black", 100)
+        y = draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, 700 + slide, txt, a)
+        fb = font("Bold", 60)
+        a2 = ease_out((t - 0.5) / 0.5)
+        y = draw_text_block(d, wrap(d, scene.get("body", ""), fb, W - 200), fb, y + 60, acc, a2)
+
+    # 하단 안전영역(쇼츠 UI 가림) 위에 출처/주의 문구
+    if ep.get("disclaimer"):
+        fd = font("Medium", 32)
+        draw_text_block(d, wrap(d, ep["disclaimer"], fd, W - 260), fd, H - 420, sub, 0.7)
+    return img
+
+
+# ---------- 배경음 (직접 합성 → 저작권 없음) ----------
+def synth_bgm(path, seconds, sr=44100):
+    """부드러운 코드 패드 + 가벼운 킥. C - Am - F - G 진행, 4초마다 코드 변경."""
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
+    chords = [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]]
+    out = np.zeros(n)
+    seg = 4.0
+    for i in range(int(math.ceil(seconds / seg))):
+        s, e = int(i * seg * sr), min(int((i + 1) * seg * sr), n)
+        tt = t[s:e] - i * seg
+        env = np.minimum(1, tt / 0.6) * np.minimum(1, (seg - tt) / 0.6)
+        for f in chords[i % 4]:
+            out[s:e] += env * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2 * tt)) * 0.06
+            out[s:e] += env * np.sin(2 * np.pi * f / 2 * tt) * 0.05
+    beat = 60 / 96  # 96 BPM 킥
+    for k in range(int(seconds / beat)):
+        s = int(k * beat * sr)
+        L = min(int(0.25 * sr), n - s)
+        kt = np.arange(L) / sr
+        out[s:s + L] += np.sin(2 * np.pi * (50 + 80 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 14) * 0.22
+    fade = int(1.5 * sr)
+    out[-fade:] *= np.linspace(1, 0, fade)
+    out[:int(0.5 * sr)] *= np.linspace(0, 1, int(0.5 * sr))
+    out = out / (np.abs(out).max() + 1e-9) * 0.5
+    pcm = (out * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+
+
+# ---------- 썸네일 ----------
+def make_thumbnail(ep, theme, path):
+    """1280x720 썸네일 (쇼츠도 채널/검색 노출용으로 업로드 가능)."""
+    TW, TH = 1280, 720
+    img = Image.new("RGB", (TW, TH), theme["bg1"])
+    arr = np.array(img).astype(float)
+    x = np.linspace(0, 1, TW)[None, :, None]
+    arr = np.array(theme["bg1"]) * (1 - x) + np.array(theme["bg2"]) * x
+    arr = np.broadcast_to(arr, (TH, TW, 3))
+    img = Image.fromarray(arr.astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    th = ep["thumbnail"]
+    # 큰 숫자/키워드
+    fbig = font("Black", 300)
+    big = th.get("big", "")
+    d.text((70, 120), big, font=fbig, fill=theme["accent"])
+    bw = d.textlength(big, font=fbig)
+    ft = font("Black", 130)
+    y = 150
+    for ln in th["lines"]:
+        d.text((110 + bw, y), ln, font=ft, fill=theme["text"], stroke_width=4, stroke_fill=theme["bg1"])
+        y += 165
+    fl = font("Bold", 44)
+    lab = th.get("label", "")
+    if lab:
+        lw = d.textlength(lab, font=fl)
+        d.rounded_rectangle((70, TH - 140, 70 + lw + 50, TH - 60), 16, fill=theme["accent"])
+        d.text((95, TH - 132), lab, font=fl, fill=theme["bg1"])
+    img.save(path)
+
+
+# ---------- 메인 ----------
+def build(ep_path):
+    ep = json.loads(Path(ep_path).read_text(encoding="utf-8"))
+    theme = THEMES[ep.get("theme", "money")]
+    out_dir = ROOT / "output" / ep["id"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    scenes = ep["scenes"]
+    total_sec = sum(s["duration"] for s in scenes)
+    base = make_background(theme)
+
+    bgm = out_dir / "bgm.wav"
+    synth_bgm(bgm, total_sec)
+
+    video = out_dir / "video.mp4"
+    cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-i", str(bgm),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+        str(video),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i, sc in enumerate(scenes):
+        n = int(round(sc["duration"] * FPS))
+        for f in range(n):
+            frame = render_scene(base, sc, f / FPS, sc["duration"], theme, i, len(scenes), ep)
+            proc.stdin.write(frame.tobytes())
+        print(f"  장면 {i + 1}/{len(scenes)} 완료")
+    proc.stdin.close()
+    if proc.wait() != 0:
+        sys.exit("ffmpeg 실패")
+    bgm.unlink()
+
+    make_thumbnail(ep, theme, out_dir / "thumbnail.png")
+    (out_dir / "metadata.json").write_text(json.dumps(ep["upload"], ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"완료: {out_dir}  ({total_sec:.0f}초)")
+    return out_dir
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit("사용법: python3 make_video.py episodes/<파일>.json")
+    for p in sys.argv[1:]:
+        build(p)

@@ -1,0 +1,26 @@
+{
+  "id": "ep001_money_rules",
+  "theme": "money",
+  "channel_label": "1분 돈 상식",
+  "disclaimer": "※ 일반 정보이며 투자 권유가 아닙니다",
+  "scenes": [
+    {"type": "hook", "duration": 3.5, "title": "모르면 평생\n손해 보는\n돈 법칙 5가지", "highlight": "손해", "body": "끝까지 보면 계산이 빨라집니다"},
+    {"type": "point", "num": 1, "duration": 6, "title": "72의 법칙", "body": "72 ÷ 연 수익률 = 돈이 2배 되는 기간", "stat": "연 6% → 12년"},
+    {"type": "point", "num": 2, "duration": 6, "title": "물가는 몰래 돈을 깎는다", "body": "물가가 매년 3%씩 오르면\n현금 가치는 약 24년 뒤 절반", "stat": "72 ÷ 3 = 24년"},
+    {"type": "point", "num": 3, "duration": 6, "title": "50 / 30 / 20 예산", "body": "필수 지출 50%\n하고 싶은 것 30%\n저축·투자 20%", "stat": "월 300만 원 → 60만 원 저축"},
+    {"type": "point", "num": 4, "duration": 5.5, "title": "비상금이 먼저다", "body": "생활비 3~6개월치를\n바로 꺼낼 수 있는 곳에", "stat": "투자는 그다음"},
+    {"type": "point", "num": 5, "duration": 6, "title": "복리는 시간이 만든다", "body": "매달 30만 원, 연 5%로 굴리면\n10년 뒤 원금 3,600만 원이", "stat": "약 4,660만 원"},
+    {"type": "outro", "duration": 4, "title": "하나라도 몰랐다면", "body": "저장해 두고\n구독하면 매일 1분 돈 상식"}
+  ],
+  "thumbnail": {"big": "5", "lines": ["모르면 손해", "돈 법칙"], "label": "1분 돈 상식"},
+  "upload": {
+    "title": "모르면 평생 손해 보는 돈 법칙 5가지 #shorts",
+    "description": "72의 법칙, 물가와 현금 가치, 50/30/20 예산, 비상금, 복리까지\n1분 만에 정리했습니다.\n\n※ 일반적인 금융 상식이며 특정 상품의 투자 권유가 아닙니다.\n※ 복리 계산은 월복리·세전 기준 예시입니다.\n\n#돈공부 #재테크 #경제상식 #72의법칙 #복리",
+    "tags": ["재테크", "돈공부", "경제상식", "72의법칙", "복리", "예산", "비상금", "shorts"],
+    "categoryId": "27",
+    "defaultLanguage": "ko",
+    "privacyStatus": "private",
+    "madeForKids": false,
+    "containsSyntheticMedia": false
+  }
+}

@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""
+만든 영상을 YouTube에 업로드한다 (YouTube Data API v3, OAuth).
+
+준비: UPLOAD_GUIDE.md 참고 → client_secret.json 을 이 폴더에 넣기
+설치: pip install google-api-python-client google-auth-oauthlib
+
+사용법:
+    python3 upload.py output/ep001_money_rules            # metadata.json 의 공개 설정 사용 (기본 private)
+    python3 upload.py output/ep001_money_rules --public   # 바로 공개
+
+첫 실행 때 브라우저가 열리고 Google 로그인/승인 → token.json 이 저장되어 다음부터는 자동.
+※ client_secret.json, token.json 은 비밀번호와 같으니 절대 git에 올리지 마세요 (.gitignore 처리됨).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+ROOT = Path(__file__).resolve().parent
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+CLIENT_SECRET = ROOT / "client_secret.json"
+TOKEN = ROOT / "token.json"
+
+
+def get_service():
+    creds = None
+    if TOKEN.exists():
+        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            if not CLIENT_SECRET.exists():
+                sys.exit("client_secret.json 이 없습니다. UPLOAD_GUIDE.md 를 따라 준비해 주세요.")
+            flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT_SECRET), SCOPES)
+            creds = flow.run_local_server(port=0)  # 브라우저 로그인
+        TOKEN.write_text(creds.to_json())
+    return build("youtube", "v3", credentials=creds)
+
+
+def upload(folder, public=False):
+    folder = Path(folder)
+    meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+    yt = get_service()
+    body = {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta.get("description", "")[:5000],
+            "tags": meta.get("tags", []),
+            "categoryId": meta.get("categoryId", "27"),
+            "defaultLanguage": meta.get("defaultLanguage", "ko"),
+        },
+        "status": {
+            "privacyStatus": "public" if public else meta.get("privacyStatus", "private"),
+            "selfDeclaredMadeForKids": meta.get("madeForKids", False),
+            "containsSyntheticMedia": meta.get("containsSyntheticMedia", False),
+        },
+    }
+    media = MediaFileUpload(str(folder / "video.mp4"), mimetype="video/mp4", chunksize=-1, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        status, resp = req.next_chunk()
+        if status:
+            print(f"  업로드 {int(status.progress() * 100)}%")
+    vid = resp["id"]
+    print(f"업로드 완료: https://youtu.be/{vid}  ({body['status']['privacyStatus']})")
+
+    thumb = folder / "thumbnail.png"
+    if thumb.exists():
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
+            print("썸네일 설정 완료")
+        except Exception as e:  # 채널 전화번호 인증 전이면 실패할 수 있음
+            print(f"썸네일 설정 건너뜀: {e}")
+    return vid
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("folders", nargs="+", help="output/<에피소드id> 폴더")
+    ap.add_argument("--public", action="store_true", help="바로 공개로 업로드")
+    a = ap.parse_args()
+    for f in a.folders:
+        upload(f, a.public)
