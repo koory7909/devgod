@@ -153,3 +153,19 @@ p { margin: 0 0 1em; }
 .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
 .logo-text small { font-size: .55rem; font-weight: 500; letter-spacing: .08em; color: var(--muted); }
 .info-list { grid-template-columns: 72px 1fr; }
+
+/* 진료시간 강조 */
+.mini-hours .hl { background: var(--accent); margin: 0 -10px; padding: 10px; border-radius: 8px; border-bottom: 0; }
+em { font-style: normal; font-size: .75rem; background: var(--primary); color: #fff; padding: 1px 6px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+.red { color: #c0392b; }
+.hours-table .night { background: var(--accent); }
+
+/* 원장 소개 */
+.doctor-hero { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%; border-radius: var(--radius); display: block; }
+.doctor { display: block; }
+.doctor-name { margin-bottom: .8em; }
+.doctor-name b { font-size: 1.15rem; }
+.career { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.career ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+.career ul + ul { border-top: 1px dashed var(--line); padding-top: 12px; }
+.career li { margin-bottom: 2px; }
