@@ -23,7 +23,14 @@ python3 make_video.py episodes/ep001_money_rules.json
 | `point` | 핵심 내용 | `num`, `title`, `body`, `stat`(강조 박스) |
 | `count` | 큰 금액이 0부터 올라가는 장면 | `title`, `value`(원 단위 숫자), `body` |
 | `compare` | 좌우 비교 카드 | `title`, `left`/`right`(`label`,`value`,`note`), `winner`, `body` |
+| `chart` | 움직이는 그래프 | `title`, `chart`(`kind`: `line`/`bars`, `series`), `body` |
 | `outro` | 마무리, 구독 유도 | `title`, `body` |
+
+**모든 장면에 추가할 수 있는 효과**
+- `"icons": ["💰", "📈"]`: 이모지 아이콘이 통통 튀며 등장 (`icons_y`로 높이 조절)
+- `"anim": "coins"`: 화면 아래에 동전이 떨어져 쌓임 (본문이 짧은 장면에 사용)
+
+그래프 예시는 `episodes/ep_sample_anim.json` 참고.
 
 - `duration`: 장면 길이(초). 음성이 없으니 **읽을 시간을 충분히** 주세요 (본문 한 줄당 1.5초 정도).
 - `theme`: `money` / `dark` / `fresh`
@@ -37,4 +44,4 @@ python3 make_video.py episodes/ep001_money_rules.json
 - 숫자나 사실은 반드시 확인하고, 금융 주제에는 "투자 권유 아님" 문구를 넣으세요.
 - 나중에 TTS 음성을 넣으면 시청 지속률이 크게 오릅니다.
 
-폰트: Noto Sans KR (SIL Open Font License, `fonts/OFL.txt`)
+폰트: Noto Sans KR, Noto Color Emoji (SIL Open Font License, `fonts/OFL.txt`, `fonts/EMOJI_LICENSE.txt`)

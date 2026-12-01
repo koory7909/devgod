@@ -90,6 +90,147 @@ def draw_text_block(draw, lines, fnt, y, color, fill_alpha=1.0, center=True, x=9
     return y
 
 
+_emoji_cache = {}
+
+
+def emoji_img(ch, size):
+    """컬러 이모지를 RGBA 이미지로 (Noto Color Emoji는 109px 고정이라 렌더 후 리사이즈)."""
+    key = (ch, size)
+    if key not in _emoji_cache:
+        f = ImageFont.truetype(str(FONT_DIR / "NotoColorEmoji.ttf"), 109)
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((10, 10), ch, font=f, embedded_color=True)
+        im = im.crop(im.getbbox())
+        _emoji_cache[key] = im.resize((size, int(size * im.height / im.width)), Image.LANCZOS)
+    return _emoji_cache[key]
+
+
+def ease_back(t):
+    """살짝 튀어 오르는 등장 효과."""
+    t = max(0.0, min(1.0, t))
+    c = 1.70158
+    return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+
+def fmt_short(n):
+    return f"{n / 1e8:.1f}억" if n >= 1e8 else f"{n / 1e4:,.0f}만"
+
+
+def blend(c1, c2, a):
+    return tuple(int(x * (1 - a) + y * a) for x, y in zip(c1, c2))
+
+
+def draw_icons(img, icons, t, y=330, size=150):
+    """이모지 아이콘이 통통 튀며 등장."""
+    n = len(icons)
+    gap = 40
+    total = n * size + (n - 1) * gap
+    x = (W - total) // 2
+    for i, ch in enumerate(icons):
+        s = ease_back((t - 0.15 - i * 0.18) / 0.45)
+        if s > 0.02:
+            bob = math.sin((t + i) * 2.2) * 8  # 둥둥 떠 있는 느낌
+            e = emoji_img(ch, max(4, int(size * s)))
+            img.paste(e, (x + (size - e.width) // 2, int(y + (size - e.height) / 2 + bob)), e)
+        x += size + gap
+
+
+def draw_coin(d, cx, cy, gold, dark):
+    w, h, th = 130, 40, 14
+    d.ellipse((cx - w / 2, cy, cx + w / 2, cy + h), fill=dark)
+    d.rectangle((cx - w / 2, cy + h / 2 - th, cx + w / 2, cy + h / 2), fill=dark)
+    d.ellipse((cx - w / 2, cy - th, cx + w / 2, cy - th + h), fill=gold)
+    d.ellipse((cx - w / 2 + 18, cy - th + 7, cx + w / 2 - 18, cy - th + h - 7), outline=dark, width=3)
+
+
+def draw_coins(d, t, dur, theme, base_y=1450, piles=5, per_pile=7):
+    """동전이 하나씩 떨어져 쌓이는 애니메이션. 바닥 base_y."""
+    gold = theme["accent"]
+    dark = blend(gold, (60, 40, 0), 0.45)
+    spacing = 175
+    x0 = W // 2 - spacing * (piles - 1) / 2
+    total = piles * per_pile
+    window = max(0.5, dur - 1.2)
+    for k in range(total):
+        pile, level = k % piles, k // piles
+        start = 0.3 + window * k / total
+        dt = t - start
+        if dt < 0:
+            break
+        target = base_y - 40 - level * 16
+        y = min(target, 1040 + 0.5 * 4000 * dt ** 2)  # 본문 아래(1040)에서 중력 낙하
+        draw_coin(d, x0 + pile * spacing + (level % 2) * 4, y, gold, dark)
+
+
+def draw_chart(d, chart, t, dur, theme, top=640, bottom=1240, left=130, right=950):
+    """선 그래프(line) 또는 막대 그래프(bars). 시간에 따라 그려진다."""
+    acc, txt, sub = theme["accent"], theme["text"], theme["sub"]
+    colors = {"accent": acc, "text": txt, "sub": sub}
+    series = chart["series"]
+    vmax = max(max(s["values"]) for s in series) * 1.12
+    p = ease_out((t - 0.4) / max(0.8, dur * 0.6))
+    grid = blend(theme["bg1"], sub, 0.25)
+    for i in range(5):
+        gy = bottom - (bottom - top) * i / 4
+        d.line((left, gy, right, gy), fill=grid, width=2)
+    fl = font("Bold", 38)
+
+    if chart["kind"] == "line":
+        xs = chart["x"]
+        n = len(xs)
+        px = lambda i: left + (right - left) * i / (n - 1)
+        py = lambda v: bottom - (bottom - top) * v / vmax
+        # x축 라벨 (몇 개만)
+        step = chart.get("x_label_every", 1)
+        for i in range(0, n, step):
+            s = str(xs[i])
+            d.text((px(i) - d.textlength(s, font=fl) / 2, bottom + 18), s, font=fl, fill=sub)
+        # 범례
+        lx = left
+        for s in series:
+            c = colors.get(s.get("color", "accent"), acc)
+            d.rounded_rectangle((lx, top - 90, lx + 40, top - 76), 6, fill=c)
+            d.text((lx + 52, top - 112), s["name"], font=fl, fill=c)
+            lx += 70 + d.textlength(s["name"], font=fl) + 40
+        head = p * (n - 1)
+        for s in series:
+            c = colors.get(s.get("color", "accent"), acc)
+            vals = s["values"]
+            pts = [(px(i), py(vals[i])) for i in range(int(head) + 1)]
+            if int(head) < n - 1:  # 마지막 구간은 보간
+                f = head - int(head)
+                i = int(head)
+                pts.append((px(i + f), py(vals[i] + (vals[i + 1] - vals[i]) * f)))
+            if len(pts) >= 2:
+                d.line(pts, fill=c, width=10, joint="curve")
+            hx, hy = pts[-1]
+            d.ellipse((hx - 14, hy - 14, hx + 14, hy + 14), fill=c)
+            i, f = int(head), head - int(head)
+            val = vals[i] if i >= n - 1 else vals[i] + (vals[i + 1] - vals[i]) * f
+            lab = fmt_short(val) if val > 0 else "0"
+            fv = font("Black", 46)
+            lw = d.textlength(lab, font=fv)
+            ly = hy + 18 if s.get("label_below") else hy - 64
+            d.text((min(hx + 22, right + 100 - lw), ly), lab, font=fv, fill=c)
+
+    elif chart["kind"] == "bars":
+        n = len(series)
+        bw = (right - left) / (n * 1.6)
+        for i, s in enumerate(series):
+            c = colors.get(s.get("color", "accent"), acc)
+            v = s["values"][0]
+            pi = ease_out((t - 0.4 - i * 0.35) / 1.4)
+            x = left + (right - left) * (i + 0.5) / n - bw / 2
+            y = bottom - (bottom - top) * v / vmax * pi
+            if pi > 0:
+                d.rounded_rectangle((x, y, x + bw, bottom), 16, fill=c)
+                lab = fmt_short(v * pi)
+                fv = font("Black", 56)
+                d.text((x + bw / 2 - d.textlength(lab, font=fv) / 2, y - 76), lab, font=fv, fill=c)
+            fn = font("Bold", 42)
+            d.text((x + bw / 2 - d.textlength(s["name"], font=fn) / 2, bottom + 18), s["name"], font=fn, fill=sub)
+
+
 def fmt_won(n):
     """금액을 '1억 2,484만 원' 형태로. 만 원 단위 미만은 버림."""
     n = int(n)
@@ -228,6 +369,21 @@ def render_scene(base, scene, t, dur, theme, idx, total, ep):
         if a3 > 0 and scene.get("body"):
             fb = font("Bold", 56)
             draw_text_block(d, wrap(d, scene["body"], fb, W - 180), fb, y + ch + 60, acc, a3)
+
+    elif kind == "chart":
+        ft = font("Black", 84)
+        draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, 380 + slide, txt, a)
+        draw_chart(d, scene["chart"], t, dur, theme)
+        a2 = ease_out((t - dur * 0.65) / 0.5)
+        if a2 > 0 and scene.get("body"):
+            fb = font("Bold", 56)
+            draw_text_block(d, wrap(d, scene["body"], fb, W - 180), fb, 1340, acc, a2)
+
+    # 장면 공통 애니메이션 효과
+    if scene.get("icons"):
+        draw_icons(img, scene["icons"], t, y=scene.get("icons_y", 300))
+    if scene.get("anim") == "coins":
+        draw_coins(d, t, dur, theme)
 
     # 하단 안전영역(쇼츠 UI 가림) 위에 출처/주의 문구
     if ep.get("disclaimer"):
