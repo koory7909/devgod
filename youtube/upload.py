@@ -86,7 +86,10 @@ def upload(folder, public=False, publish_at=None):
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb))).execute()
             print("썸네일 설정 완료")
         except Exception as e:  # 채널 전화번호 인증 전이면 실패할 수 있음
-            print(f"썸네일 설정 건너뜀: {e}")
+            if "permissions to upload and set custom" in str(e):
+                print("썸네일 건너뜀 (채널 전화번호 인증 필요: youtube.com/verify)")
+            else:
+                print(f"썸네일 설정 건너뜀: {e}")
     return vid
 
 
