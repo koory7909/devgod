@@ -401,3 +401,50 @@ html { scroll-padding-top: 120px; }
   .cn-card h1 { font-size: 2rem; }
 }
 @media (min-width: 861px) { .cn-hint { display: none; } }
+
+/* ===== 카드뉴스 그림 (v7) ===== */
+.cn-c1, .cn-c2 { --ac: #1e7be0; --ac2: #d3e6fb; --ac3: #bcd8f7; }
+.cn-c3 { --ac: #1f9d5c; --ac2: #cdeedc; --ac3: #b3e3c9; }
+.cn-c4 { --ac: #e07a2c; --ac2: #fbe0c6; --ac3: #f6cda6; }
+.cn-ill { margin: 4px -6px 14px; }
+.cn-ill svg { display: block; width: 100%; height: auto; max-height: 190px; }
+.cn-ill * { vector-effect: non-scaling-stroke; }
+.cn-ill .o { stroke: #24324a; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.cn-ill .o2 { stroke: #7d8aa0; stroke-width: 2; }
+.cn-ill .ln { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cn-ill .w { fill: #fff; }
+.cn-ill .s { fill: var(--ac2); }
+.cn-ill .s2 { fill: var(--ac3); }
+.cn-ill .a { fill: var(--ac); }
+.cn-ill .al { stroke: var(--ac); stroke-width: 3.5; }
+.cn-ill .dash { stroke-dasharray: 5 6; }
+.cn-ill .dsh2 { stroke: var(--ac3); stroke-width: 3; stroke-dasharray: 4 6; }
+.cn-ill .dk { fill: #24324a; }
+.cn-ill .ck { fill: #ff9aa8; }
+.cn-ill .gm { fill: #f7c4cb; }
+.cn-ill .bn { fill: #f6ead3; }
+.cn-ill .mt { fill: #d8e0ea; }
+.cn-ill .yl { fill: #ffd45c; }
+.cn-ill .rd { fill: #e2574c; }
+.cn-ill .tt { fill: #e9c77b; }
+.cn-ill .mr { fill: #e8f1fb; }
+.cn-ill .hd { stroke: #24324a; stroke-width: 6; }
+.cn-ill .hd2 { stroke: #24324a; stroke-width: 4; }
+.cn-ill .wl { stroke: #fff; stroke-width: 3; }
+.cn-ill .wt { stroke: #fff; stroke-width: 3.5; }
+.cn-ill .wt2 { stroke: #fff; stroke-width: 2.2; }
+.cn-ill .xr { fill: #2d3d5c; }
+.cn-ill .xt { fill: #cfe0f5; }
+.cn-ill .wire { stroke: #7d8aa0; stroke-width: 3; }
+.cn-ill .rt { fill: var(--ac); fill-opacity: .18; stroke: var(--ac); stroke-width: 2.6; }
+.cn-ill .dr { fill: #7cc4ff; }
+.cn-ill .bd { fill: #f5d3a8; }
+.cn-ill .bd2 { fill: #e9b67c; }
+.cn-ill .ht { fill: #ff7a8a; }
+.cn-step .cn-head { display: flex; align-items: baseline; gap: 12px; margin-top: auto; }
+.cn-step .cn-head .cn-no { font-size: 2.6rem; margin: 0; }
+.cn-step .cn-head h2 { margin: 0 0 10px; }
+.cn-ill .cv { fill: #8a5a33; }
+.cn-ill .cv2 { fill: #5c3a1e; }
+.cn-step .cn-head { margin-top: 0; }
+.cn-step .cn-text { margin-bottom: 0; }
