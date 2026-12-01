@@ -221,21 +221,25 @@ html { scroll-padding-top: 120px; }
 .schedule-grid { margin-top: 0; }
 .hours-card h2 { font-size: 1.4rem; color: #fff; }
 
-/* 예약 · 전화 · 지도 */
+/* 예약 · 전화 · 지도 · 블로그 큰 버튼 */
 .actions { padding: 40px 0; }
-.actions-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.action { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 26px 16px; border-radius: var(--radius); border: 2px solid var(--line); background: #fff; transition: transform .15s, box-shadow .15s; }
-.action:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,33,83,.1); }
-.action b { font-size: 1.25rem; color: var(--navy); }
-.action small { color: var(--muted); }
-.action-ico { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 6px; background: var(--sky); }
-.action-naver { border-color: #03c75a; }
-.action-naver .action-ico { background: #03c75a; color: #fff; font-weight: 900; font-size: 1.6rem; }
-.action-naver b { color: #029c47; }
-.action-call { background: var(--navy); border-color: var(--navy); }
-.action-call b { color: #fff; }
-.action-call small { color: #b9c6dc; }
-.action-call .action-ico { background: rgba(255,255,255,.15); }
+.actions-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.action { --c: var(--navy); --bg: #fff; display: flex; align-items: center; gap: 14px; padding: 18px 18px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,33,83,.06); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.action:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,33,83,.12); border-color: var(--c); }
+.action-ico { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--c); color: #fff; }
+.action-ico svg { width: 24px; height: 24px; }
+.action-txt { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.action-txt b { font-size: 1.05rem; color: var(--text); }
+.action-txt small { color: var(--muted); font-size: .82rem; }
+.action-arrow { margin-left: auto; font-size: 1.6rem; color: #b5bfcd; transition: transform .15s, color .15s; }
+.action:hover .action-arrow { transform: translateX(3px); color: var(--c); }
+.action-naver { --c: #03c75a; }
+.action-call  { --c: var(--navy); }
+.action-map   { --c: #e0533d; }
+.action-blog  { --c: #22a06b; }
+
+/* 로고의 '앤' (빨강머리 앤) */
+.anne { color: #c4532e; }
 
 /* 과목 페이지 */
 .page-head { background: var(--sky); padding: 56px 0 48px; }
@@ -267,4 +271,26 @@ html { scroll-padding-top: 120px; }
 @media (max-width: 560px) {
   .check-list, .steps { grid-template-columns: 1fr; }
   .page-head { padding: 36px 0 32px; }
+}
+
+/* 휴대폰 하단 바 (v4) */
+@media (max-width: 860px) {
+  .bottom-bar { grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,33,83,.1); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .bottom-bar a { color: var(--text); font-size: .72rem; padding: 4px 0; gap: 4px; }
+  .bottom-bar a + a { border-left: 0; }
+  .bottom-bar span { font-size: .72rem; margin-top: 0; }
+  .bottom-bar .bb-ico { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; margin: 0; }
+  .bottom-bar .bb-ico svg { width: 20px; height: 20px; }
+  .bb-naver .bb-ico { background: #03c75a; }
+  .bb-call .bb-ico { background: var(--navy); }
+  .bb-map .bb-ico { background: #e0533d; }
+  .bb-blog .bb-ico { background: #22a06b; }
+  .bottom-bar a:active .bb-ico { transform: scale(.94); }
+  .actions-inner { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .action { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+  .action-arrow { display: none; }
+  .action small { margin-left: 0; }
+}
+@media (min-width: 861px) and (max-width: 1060px) {
+  .actions-inner { grid-template-columns: 1fr 1fr; }
 }
