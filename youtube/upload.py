@@ -8,6 +8,7 @@
 사용법:
     python3 upload.py output/ep001_money_rules            # metadata.json 의 공개 설정 사용 (기본 private)
     python3 upload.py output/ep001_money_rules --public   # 바로 공개
+    python3 upload.py output/saju001_ipchun --channel saju   # 다른 채널(로그인 정보 따로 저장)
     python3 upload.py output/ep002 output/ep003 --start 2026-12-03 --time 18:00
         → ep002는 12/3 18:00, ep003은 12/4 18:00 에 자동 공개 (한국 시간, 하루 1편)
 
@@ -29,10 +30,11 @@ from googleapiclient.http import MediaFileUpload
 ROOT = Path(__file__).resolve().parent
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 CLIENT_SECRET = ROOT / "client_secret.json"
-TOKEN = ROOT / "token.json"
+TOKEN = ROOT / "token.json"  # --channel 옵션을 주면 token_<이름>.json 사용
 
 
 def get_service():
+    global TOKEN
     creds = None
     if TOKEN.exists():
         creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
@@ -99,8 +101,12 @@ if __name__ == "__main__":
     ap.add_argument("--public", action="store_true", help="바로 공개로 업로드")
     ap.add_argument("--start", help="예약 공개 시작 날짜 YYYY-MM-DD (한국 시간)")
     ap.add_argument("--time", default="18:00", help="예약 공개 시각 HH:MM (기본 18:00)")
+    ap.add_argument("--channel", help="채널 구분 이름 (예: saju). 채널마다 로그인 정보를 따로 저장")
     ap.add_argument("--every", type=int, default=1, help="며칠 간격으로 공개할지 (기본 1일)")
     a = ap.parse_args()
+    if a.channel:
+        TOKEN = ROOT / f"token_{a.channel}.json"
+        print(f"채널: {a.channel} (로그인 정보: {TOKEN.name})")
     times = [None] * len(a.folders)
     if a.start:
         kst = timezone(timedelta(hours=9))

@@ -27,15 +27,21 @@ THEMES = {
     "money": {"bg1": (12, 20, 38), "bg2": (6, 60, 70), "accent": (255, 200, 40), "text": (255, 255, 255), "sub": (170, 200, 215)},
     "dark":  {"bg1": (16, 16, 22), "bg2": (55, 20, 70), "accent": (255, 90, 120), "text": (255, 255, 255), "sub": (200, 190, 215)},
     "fresh": {"bg1": (10, 40, 35), "bg2": (20, 90, 60), "accent": (140, 255, 170), "text": (255, 255, 255), "sub": (190, 225, 205)},
+    # 동양풍: 먹색 배경 + 한지색 글자 + 주홍 강조, 명조체, 한지 질감
+    "saju":  {"bg1": (22, 19, 17), "bg2": (52, 32, 26), "accent": (238, 104, 74), "text": (246, 238, 220), "sub": (196, 182, 158),
+              "family": "Serif", "grain": True},
 }
 
 _font_cache = {}
 
 
+FAMILY = "Sans"  # 테마의 family 로 build()에서 바뀜 (Sans / Serif)
+
+
 def font(weight, size):
-    key = (weight, size)
+    key = (FAMILY, weight, size)
     if key not in _font_cache:
-        _font_cache[key] = ImageFont.truetype(str(FONT_DIR / f"NotoSansKR-{weight}.otf"), size)
+        _font_cache[key] = ImageFont.truetype(str(FONT_DIR / f"Noto{FAMILY}KR-{weight}.otf"), size)
     return _font_cache[key]
 
 
@@ -68,15 +74,41 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def make_background(theme):
-    """세로 그라디언트 + 은은한 원형 광원. 한 번만 만들고 재사용."""
+def make_background(theme, ep=None):
+    """세로 그라디언트 + 은은한 원형 광원. 한 번만 만들고 재사용.
+    saju 테마: 한지 질감(grain), 큰 한자 워터마크(ep["watermark"]), 붉은 낙관(ep["seal"])."""
     y = np.linspace(0, 1, H)[:, None]
     c1, c2 = np.array(theme["bg1"]), np.array(theme["bg2"])
     grad = (c1 * (1 - y) + c2 * y)[:, None, :].repeat(W, axis=1)
     yy, xx = np.mgrid[0:H, 0:W]
     glow = np.exp(-(((xx - W * 0.8) ** 2) + ((yy - H * 0.2) ** 2)) / (2 * 420 ** 2))
     grad = grad + glow[..., None] * np.array(theme["accent"]) * 0.18
-    return Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), "RGB")
+    if theme.get("grain"):
+        rng = np.random.default_rng(7)
+        fiber = rng.normal(0, 1, (H // 4, W // 4))
+        fiber = np.kron(fiber, np.ones((4, 4)))[:H, :W]  # 거친 한지 결
+        grad = grad + (fiber * 3.5 + rng.normal(0, 2.5, (H, W)))[..., None]
+    img = Image.fromarray(np.clip(grad, 0, 255).astype(np.uint8), "RGB")
+    ep = ep or {}
+    d = ImageDraw.Draw(img)
+    if ep.get("watermark"):
+        fw = ImageFont.truetype(str(FONT_DIR / "NotoSerifKR-Black.otf"), 560)
+        wm = ep["watermark"]
+        col = blend(theme["bg2"], theme["text"], 0.06)
+        # 세로쓰기
+        y = 380
+        for ch in wm:
+            d.text(((W - d.textlength(ch, font=fw)) / 2, y), ch, font=fw, fill=col)
+            y += 600
+    if ep.get("seal"):
+        fs = ImageFont.truetype(str(FONT_DIR / "NotoSerifKR-Black.otf"), 46)
+        x0, y0, sz = W - 90 - 108, 100, 108
+        d.rounded_rectangle((x0, y0, x0 + sz, y0 + sz), 10, fill=(178, 38, 30))
+        d.rounded_rectangle((x0 + 7, y0 + 7, x0 + sz - 7, y0 + sz - 7), 6, outline=(240, 215, 190), width=2)
+        seal = ep["seal"]
+        for i, ch in enumerate(seal[:2]):
+            d.text((x0 + (sz - d.textlength(ch, font=fs)) / 2, y0 + 2 + i * 48), ch, font=fs, fill=(250, 232, 210))
+    return img
 
 
 def draw_text_block(draw, lines, fnt, y, color, fill_alpha=1.0, center=True, x=90, line_gap=1.28):
@@ -166,11 +198,11 @@ def draw_chart(d, chart, t, dur, theme, top=640, bottom=1240, left=130, right=95
     """선 그래프(line) 또는 막대 그래프(bars). 시간에 따라 그려진다."""
     acc, txt, sub = theme["accent"], theme["text"], theme["sub"]
     colors = {"accent": acc, "text": txt, "sub": sub}
-    series = chart["series"]
-    vmax = max(max(s["values"]) for s in series) * 1.12
+    series = chart.get("series", [])
+    vmax = max(max(s["values"]) for s in series) * 1.12 if series else 1
     p = ease_out((t - 0.4) / max(0.8, dur * 0.6))
     grid = blend(theme["bg1"], sub, 0.25)
-    for i in range(5):
+    for i in range(5 if chart["kind"] != "timeline" else 0):
         gy = bottom - (bottom - top) * i / 4
         d.line((left, gy, right, gy), fill=grid, width=2)
     fl = font("Bold", 38)
@@ -212,6 +244,56 @@ def draw_chart(d, chart, t, dur, theme, top=640, bottom=1240, left=130, right=95
             lw = d.textlength(lab, font=fv)
             ly = hy + 18 if s.get("label_below") else hy - 64
             d.text((min(hx + 22, right + 100 - lw), ly), lab, font=fv, fill=c)
+
+    elif chart["kind"] == "timeline":
+        # 날짜 타임라인: 사건(events)이 차례로 찍히고, 마지막에 마커(marker)가 떨어진다
+        ly = (top + bottom) // 2
+        lp = ease_out((t - 0.3) / 0.8)
+        d.line((left - 30, ly, left - 30 + (right - left + 60) * lp, ly), fill=sub, width=6)
+        hl = chart.get("highlight")  # 강조 구간 [시작pos, 끝pos, 문구]
+        if hl:
+            ah = ease_out((t - chart.get("highlight_at", 3.0)) / 0.5)
+            if ah > 0:
+                x1, x2 = left + (right - left) * hl[0], left + (right - left) * hl[1]
+                d.rectangle((x1, ly - 16, x2, ly + 16), fill=blend(theme["bg1"], acc, 0.55 * ah))
+        fl_ = font("Black", 50)
+        fs_ = font("Medium", 36)
+        for i, ev in enumerate(chart["events"]):
+            ae = ease_back((t - 0.6 - i * 0.55) / 0.45)
+            if ae <= 0.02:
+                continue
+            x = left + (right - left) * ev["pos"]
+            c = colors.get(ev.get("color", "text"), txt)
+            r = 16 * ae
+            d.ellipse((x - r, ly - r, x + r, ly + r), fill=c)
+            up = ev.get("side", "up") == "up"
+            al = min(1, ae)
+            cc = blend(theme["bg1"], c, al)
+            sc = blend(theme["bg1"], sub, al)
+            lw = d.textlength(ev["label"], font=fl_)
+            sw = d.textlength(ev.get("sub", ""), font=fs_)
+            if up:
+                d.line((x, ly - 24, x, ly - 70), fill=cc, width=3)
+                d.text((x - lw / 2, ly - 150), ev["label"], font=fl_, fill=cc)
+                d.text((x - sw / 2, ly - 205), ev.get("sub", ""), font=fs_, fill=sc)
+            else:
+                d.line((x, ly + 24, x, ly + 70), fill=cc, width=3)
+                d.text((x - lw / 2, ly + 80), ev["label"], font=fl_, fill=cc)
+                d.text((x - sw / 2, ly + 145), ev.get("sub", ""), font=fs_, fill=sc)
+        mk = chart.get("marker")
+        if mk:
+            t0 = chart.get("marker_at", 2.6)
+            if t >= t0:
+                x = left + (right - left) * mk["pos"]
+                drop = min(1.0, (t - t0) / 0.35)
+                py_ = ly - 26 - (1 - drop) ** 2 * 300
+                pin = [(x, py_ + 26), (x - 26, py_ - 14), (x + 26, py_ - 14)]
+                d.ellipse((x - 30, py_ - 60, x + 30, py_), fill=acc)
+                d.polygon(pin, fill=acc)
+                d.ellipse((x - 11, py_ - 41, x + 11, py_ - 19), fill=theme["bg1"])
+                fm = font("Black", 52)
+                mw = d.textlength(mk["label"], font=fm)
+                d.text((x - mw / 2, py_ - 140), mk["label"], font=fm, fill=acc)
 
     elif chart["kind"] == "bars":
         n = len(series)
@@ -465,12 +547,14 @@ def make_thumbnail(ep, theme, path):
 def build(ep_path):
     ep = json.loads(Path(ep_path).read_text(encoding="utf-8"))
     theme = THEMES[ep.get("theme", "money")]
+    global FAMILY
+    FAMILY = theme.get("family", "Sans")
     out_dir = ROOT / "output" / ep["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
 
     scenes = ep["scenes"]
     total_sec = sum(s["duration"] for s in scenes)
-    base = make_background(theme)
+    base = make_background(theme, ep)
 
     bgm = out_dir / "bgm.wav"
     synth_bgm(bgm, total_sec)
