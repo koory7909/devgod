@@ -169,3 +169,13 @@ em { font-style: normal; font-size: .75rem; background: var(--primary); color: #
 .career ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
 .career ul + ul { border-top: 1px dashed var(--line); padding-top: 12px; }
 .career li { margin-bottom: 2px; }
+
+/* 이달의 진료 안내 */
+.notice { padding: 32px 0 0; }
+.notice-box { border: 2px solid #f0b48a; background: #fff8f2; border-radius: var(--radius); padding: 24px 28px; }
+.notice-box h2 { font-size: 1.25rem; margin-bottom: .6em; }
+.notice-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.notice-list li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 0; border-bottom: 1px dashed #f0d3bd; }
+.notice-list .date { font-weight: 700; min-width: 120px; }
+.blue { color: var(--primary); font-weight: 500; }
+.small { font-size: .85rem; margin: 0; }
