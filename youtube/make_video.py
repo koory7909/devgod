@@ -90,6 +90,20 @@ def draw_text_block(draw, lines, fnt, y, color, fill_alpha=1.0, center=True, x=9
     return y
 
 
+def fmt_won(n):
+    """금액을 '1억 2,484만 원' 형태로. 만 원 단위 미만은 버림."""
+    n = int(n)
+    if n < 10_000:
+        return f"{n:,}원"
+    eok, man = divmod(n // 10_000, 10_000)
+    parts = []
+    if eok:
+        parts.append(f"{eok:,}억")
+    if man:
+        parts.append(f"{man:,}만")
+    return " ".join(parts) + " 원"
+
+
 # ---------- 장면 렌더링 ----------
 def render_scene(base, scene, t, dur, theme, idx, total, ep):
     """t: 장면 시작 후 경과 초. 장면 하나의 한 프레임을 그린다."""
@@ -167,6 +181,54 @@ def render_scene(base, scene, t, dur, theme, idx, total, ep):
         a2 = ease_out((t - 0.5) / 0.5)
         y = draw_text_block(d, wrap(d, scene.get("body", ""), fb, W - 200), fb, y + 60, acc, a2)
 
+    elif kind == "count":
+        # 큰 숫자가 0에서 목표값까지 올라가는 장면
+        ft = font("Black", 84)
+        y = draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, 520 + slide, txt, a)
+        p = ease_out((t - 0.3) / 1.6)
+        val = scene["value"] * p
+        s = fmt_won(val) if scene.get("format", "won") == "won" else f"{int(val):,}{scene.get('suffix', '')}"
+        fnum = font("Black", 128)
+        while d.textlength(s, font=fnum) > W - 140 and fnum.size > 60:
+            fnum = font("Black", fnum.size - 8)
+        d.text(((W - d.textlength(s, font=fnum)) / 2, y + 70), s, font=fnum, fill=acc)
+        y += 70 + int(fnum.size * 1.4)
+        a2 = ease_out((t - 1.9) / 0.5)
+        if a2 > 0:
+            fb = font("Medium", 54)
+            draw_text_block(d, wrap(d, scene.get("body", ""), fb, W - 200), fb, y + 30, sub, a2)
+
+    elif kind == "compare":
+        # 좌우 비교 카드. winner 쪽은 강조색 테두리
+        ft = font("Black", 84)
+        y = draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, 440 + slide, txt, a)
+        y += 60
+        gap, cw = 40, (W - 180 - 40) // 2
+        ch = 520
+        for side, x0, delay in (("left", 90, 0.4), ("right", 90 + cw + gap, 0.8)):
+            c = scene[side]
+            al = ease_out((t - delay) / 0.5)
+            if al <= 0:
+                continue
+            win = scene.get("winner") == side
+            yy = y + int((1 - al) * 40)
+            border = acc if win else sub
+            d.rounded_rectangle((x0, yy, x0 + cw, yy + ch), 28,
+                                fill=tuple(int(v * 0.55) for v in theme["bg1"]),
+                                outline=tuple(int(v * al) for v in border), width=6 if win else 3)
+            fl = font("Bold", 46)
+            ly = draw_text_block(d, wrap(d, c["label"], fl, cw - 50), fl, yy + 40, sub, al, center=False, x=x0 + 28)
+            fv_ = font("Black", 64)
+            vy = draw_text_block(d, wrap(d, c["value"], fv_, cw - 50), fv_, ly + 30, acc if win else txt, al,
+                                 center=False, x=x0 + 28, line_gap=1.2)
+            if c.get("note"):
+                fn = font("Medium", 38)
+                draw_text_block(d, wrap(d, c["note"], fn, cw - 50), fn, vy + 20, sub, al, center=False, x=x0 + 28)
+        a3 = ease_out((t - 1.6) / 0.5)
+        if a3 > 0 and scene.get("body"):
+            fb = font("Bold", 56)
+            draw_text_block(d, wrap(d, scene["body"], fb, W - 180), fb, y + ch + 60, acc, a3)
+
     # 하단 안전영역(쇼츠 UI 가림) 위에 출처/주의 문구
     if ep.get("disclaimer"):
         fd = font("Medium", 32)
@@ -224,11 +286,16 @@ def make_thumbnail(ep, theme, path):
     big = th.get("big", "")
     d.text((70, 120), big, font=fbig, fill=theme["accent"])
     bw = d.textlength(big, font=fbig)
-    ft = font("Black", 130)
-    y = 150
+    # 오른쪽 남은 폭에 맞도록 글자 크기 자동 축소
+    avail = TW - (110 + bw) - 50
+    size = 130
+    while size > 50 and max(d.textlength(ln, font=font("Black", size)) for ln in th["lines"]) > avail:
+        size -= 6
+    ft = font("Black", size)
+    y = 150 + (130 - size)
     for ln in th["lines"]:
         d.text((110 + bw, y), ln, font=ft, fill=theme["text"], stroke_width=4, stroke_fill=theme["bg1"])
-        y += 165
+        y += int(size * 1.27)
     fl = font("Bold", 44)
     lab = th.get("label", "")
     if lab:

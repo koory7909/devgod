@@ -21,6 +21,8 @@ python3 make_video.py episodes/ep001_money_rules.json
 |---|---|---|
 | `hook` | 첫 화면, 시선 끌기 | `title`, `highlight`(강조할 줄의 단어), `body` |
 | `point` | 핵심 내용 | `num`, `title`, `body`, `stat`(강조 박스) |
+| `count` | 큰 금액이 0부터 올라가는 장면 | `title`, `value`(원 단위 숫자), `body` |
+| `compare` | 좌우 비교 카드 | `title`, `left`/`right`(`label`,`value`,`note`), `winner`, `body` |
 | `outro` | 마무리, 구독 유도 | `title`, `body` |
 
 - `duration`: 장면 길이(초). 음성이 없으니 **읽을 시간을 충분히** 주세요 (본문 한 줄당 1.5초 정도).

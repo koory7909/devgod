@@ -1,0 +1,21 @@
+{
+  "id": "ep004_loan_repayment",
+  "theme": "dark",
+  "channel_label": "1분 돈 상식",
+  "disclaimer": "※ 3억 원·연 4% 고정·30년 가정 예시입니다",
+  "scenes": [
+    {"type": "hook", "duration": 3.5, "title": "대출 3억,\n상환 방식 하나로\n3,500만 원 차이", "highlight": "3,500만", "body": "원리금균등 vs 원금균등"},
+    {"type": "point", "num": 1, "duration": 6, "title": "원리금균등", "body": "매달 같은 금액을 갚아요\n처음엔 대부분이 이자", "stat": "매달 약 143만 원"},
+    {"type": "point", "num": 2, "duration": 6, "title": "원금균등", "body": "원금을 매달 똑같이 갚아요\n처음엔 부담, 갈수록 줄어요", "stat": "약 183만 → 84만 원"},
+    {"type": "compare", "duration": 7, "title": "30년 총이자", "left": {"label": "원리금균등", "value": "약 2억 1,560만", "note": "매달 일정"}, "right": {"label": "원금균등", "value": "약 1억 8,050만", "note": "초반 부담 ↑"}, "winner": "right", "body": "차이 약 3,510만 원"},
+    {"type": "point", "duration": 6, "title": "그럼 무조건 원금균등?", "body": "초반 월 40만 원을 더 낼 여유가\n없다면 원리금균등이 안전해요", "stat": "내 현금흐름이 기준"},
+    {"type": "outro", "duration": 4, "title": "대출 전에 꼭 비교", "body": "저장해 두고\n구독하면 매일 1분 돈 상식"}
+  ],
+  "thumbnail": {"big": "3억", "lines": ["상환 방식만", "바꿔도 3,500만"], "label": "1분 돈 상식"},
+  "upload": {
+    "title": "대출 3억, 상환 방식만 바꿔도 이자 3,500만 원 차이 #shorts",
+    "description": "원리금균등과 원금균등, 어떤 게 이자가 적을까요?\n3억 원을 연 4%로 30년 빌렸을 때를 직접 계산해 봤습니다.\n\n- 원리금균등: 매달 약 143만 원, 총이자 약 2억 1,560만 원\n- 원금균등: 첫 달 약 183만 원에서 점점 감소, 총이자 약 1억 8,050만 원\n\n※ 고정금리·중도상환 없음 가정 예시입니다. 실제 대출 조건은 금융기관에 확인하세요.\n\n#대출 #주택담보대출 #원리금균등 #원금균등 #재테크",
+    "tags": ["대출", "주택담보대출", "원리금균등", "원금균등", "대출이자", "재테크", "shorts"],
+    "categoryId": "27", "defaultLanguage": "ko", "privacyStatus": "private", "madeForKids": false, "containsSyntheticMedia": false
+  }
+}

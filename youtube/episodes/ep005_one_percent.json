@@ -1,0 +1,22 @@
+{
+  "id": "ep005_one_percent",
+  "theme": "money",
+  "channel_label": "1분 돈 상식",
+  "disclaimer": "※ 일반 정보이며 투자 권유가 아닙니다",
+  "scenes": [
+    {"type": "hook", "duration": 3.5, "title": "고작 1%?\n30년이면\n1억 8천만 원 차이", "highlight": "1억 8천만 원", "body": "수익률과 수수료의 무서움"},
+    {"type": "point", "num": 1, "duration": 5.5, "title": "같은 1억, 같은 30년", "body": "한 쪽은 연 7%\n다른 쪽은 연 6%", "stat": "차이는 딱 1%"},
+    {"type": "count", "duration": 6, "title": "연 7%로 30년", "value": 761225504, "body": "원금의 약 7.6배"},
+    {"type": "count", "duration": 6, "title": "연 6%로 30년", "value": 574349117, "body": "원금의 약 5.7배"},
+    {"type": "point", "num": 2, "duration": 6, "title": "그 1%가 수수료라면?", "body": "같은 상품이라도\n연 수수료 1%를 더 내면\n이만큼이 사라져요", "stat": "약 1억 8,690만 원"},
+    {"type": "point", "num": 3, "duration": 5.5, "title": "투자 전에 확인할 것", "body": "총보수, 운용보수, 판매수수료\n작은 숫자일수록 꼭 비교", "stat": "0.1%도 중요"},
+    {"type": "outro", "duration": 4, "title": "1%를 우습게 보지 마세요", "body": "저장해 두고\n구독하면 매일 1분 돈 상식"}
+  ],
+  "thumbnail": {"big": "1%", "lines": ["30년 뒤", "1억 8천 차이"], "label": "1분 돈 상식"},
+  "upload": {
+    "title": "고작 1% 차이가 30년 뒤 1억 8천만 원이 되는 이유 #shorts",
+    "description": "1억 원을 30년 동안 연 7%와 연 6%로 굴리면 결과가 얼마나 다를까요?\n수익률 1%, 그리고 수수료 1%의 무게를 계산해 봤습니다.\n\n- 연 7%: 약 7억 6,120만 원\n- 연 6%: 약 5억 7,430만 원\n\n※ 연복리·세전, 수익률이 매년 일정하다는 가정의 예시입니다.\n※ 일반적인 금융 상식이며 특정 상품의 투자 권유가 아닙니다.\n\n#복리 #수수료 #투자 #재테크 #돈공부",
+    "tags": ["복리", "수수료", "투자", "펀드수수료", "재테크", "돈공부", "shorts"],
+    "categoryId": "27", "defaultLanguage": "ko", "privacyStatus": "private", "madeForKids": false, "containsSyntheticMedia": false
+  }
+}
