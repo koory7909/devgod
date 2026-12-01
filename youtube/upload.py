@@ -8,6 +8,8 @@
 사용법:
     python3 upload.py output/ep001_money_rules            # metadata.json 의 공개 설정 사용 (기본 private)
     python3 upload.py output/ep001_money_rules --public   # 바로 공개
+    python3 upload.py output/ep002 output/ep003 --start 2026-12-03 --time 18:00
+        → ep002는 12/3 18:00, ep003은 12/4 18:00 에 자동 공개 (한국 시간, 하루 1편)
 
 첫 실행 때 브라우저가 열리고 Google 로그인/승인 → token.json 이 저장되어 다음부터는 자동.
 ※ client_secret.json, token.json 은 비밀번호와 같으니 절대 git에 올리지 마세요 (.gitignore 처리됨).
@@ -15,6 +17,7 @@
 import argparse
 import json
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from google.auth.transport.requests import Request
@@ -45,7 +48,7 @@ def get_service():
     return build("youtube", "v3", credentials=creds)
 
 
-def upload(folder, public=False):
+def upload(folder, public=False, publish_at=None):
     folder = Path(folder)
     meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
     yt = get_service()
@@ -63,6 +66,9 @@ def upload(folder, public=False):
             "containsSyntheticMedia": meta.get("containsSyntheticMedia", False),
         },
     }
+    if publish_at:  # 예약 공개는 반드시 private 상태로 올려야 함
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at.isoformat()
     media = MediaFileUpload(str(folder / "video.mp4"), mimetype="video/mp4", chunksize=-1, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
@@ -71,7 +77,8 @@ def upload(folder, public=False):
         if status:
             print(f"  업로드 {int(status.progress() * 100)}%")
     vid = resp["id"]
-    print(f"업로드 완료: https://youtu.be/{vid}  ({body['status']['privacyStatus']})")
+    when = f", {publish_at:%m/%d %H:%M} 공개 예약" if publish_at else ""
+    print(f"업로드 완료: https://youtu.be/{vid}  ({body['status']['privacyStatus']}{when})")
 
     thumb = folder / "thumbnail.png"
     if thumb.exists():
@@ -87,6 +94,19 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folders", nargs="+", help="output/<에피소드id> 폴더")
     ap.add_argument("--public", action="store_true", help="바로 공개로 업로드")
+    ap.add_argument("--start", help="예약 공개 시작 날짜 YYYY-MM-DD (한국 시간)")
+    ap.add_argument("--time", default="18:00", help="예약 공개 시각 HH:MM (기본 18:00)")
+    ap.add_argument("--every", type=int, default=1, help="며칠 간격으로 공개할지 (기본 1일)")
     a = ap.parse_args()
-    for f in a.folders:
-        upload(f, a.public)
+    times = [None] * len(a.folders)
+    if a.start:
+        kst = timezone(timedelta(hours=9))
+        first = datetime.strptime(f"{a.start} {a.time}", "%Y-%m-%d %H:%M").replace(tzinfo=kst)
+        if first <= datetime.now(kst) + timedelta(minutes=30):
+            sys.exit("예약 시각은 지금보다 최소 30분 이후여야 해요.")
+        times = [first + timedelta(days=a.every * i) for i in range(len(a.folders))]
+        print("예약 계획:")
+        for f, t in zip(a.folders, times):
+            print(f"  {t:%Y-%m-%d %H:%M}  {Path(f).name}")
+    for f, t in zip(a.folders, times):
+        upload(f, a.public, t)
