@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=860">
+<title>에어컨 상세페이지</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:P;src:url(fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:P;src:url(fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2");font-weight:800}
+@font-face{font-family:P;src:url(fonts/Pretendard-Black.woff2) format("woff2");font-weight:900}
+
+:root{
+  --ink:#0a2240;      /* 진한 남색 */
+  --ink2:#123763;
+  --ice:#e8f4fb;      /* 연한 얼음색 */
+  --cool:#1d8fe1;     /* 시원한 파랑 */
+  --mint:#3fd6c8;     /* 포인트 민트 */
+  --warm:#ff9f2e;     /* 가격 강조 주황 */
+  --text:#1b2533;
+  --sub:#5b6b7e;
+  --line:#d6e3ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:860px;margin:0 auto;font-family:P,sans-serif;color:var(--text);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+section{position:relative;overflow:hidden;padding:90px 60px}
+.ph{background:#fff3a8;color:#7a5600;border-radius:6px;padding:0 6px}
+.dark .ph{background:#ffe066;color:#3d2c00}
+
+/* 공통 제목 */
+.eyebrow{display:inline-block;font-weight:800;font-size:20px;letter-spacing:.08em;color:var(--cool);margin-bottom:14px}
+.dark .eyebrow{color:var(--mint)}
+h2{font-size:50px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--cool)}
+.dark h2 em{color:var(--mint)}
+.lead{font-size:24px;line-height:1.6;color:var(--sub);margin-top:18px}
+.center{text-align:center}
+
+/* 1. 메인 배너 */
+.hero{background:radial-gradient(900px 500px at 80% -10%,#1f5fa0 0%,transparent 60%),linear-gradient(180deg,var(--ink) 0%,#081a31 100%);color:#fff;padding:80px 60px 90px}
+.dark{color:#fff}
+.frost{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,rgba(255,255,255,.5) 1.4px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.25) 1px,transparent 1.2px);
+  background-size:70px 70px,37px 37px;background-position:0 0,18px 22px}
+.hero .brands{display:flex;gap:10px;margin-bottom:46px;position:relative}
+.hero .brands span{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 18px;font-size:18px;font-weight:700}
+.hero .kicker{font-size:28px;font-weight:700;color:var(--mint);position:relative}
+.hero h1{font-size:84px;font-weight:900;line-height:1.12;letter-spacing:-.03em;margin:14px 0 26px;position:relative}
+.hero .sub{font-size:26px;line-height:1.55;color:#c9dcef;position:relative}
+.tel{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:40px;background:#fff;color:var(--ink);border-radius:999px;padding:18px 34px;font-size:36px;font-weight:900}
+.tel svg{width:34px;height:34px}
+.hero .promise{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.promise div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px 18px;text-align:center}
+.promise svg{width:52px;height:52px;margin-bottom:12px;color:var(--mint)}
+.promise b{display:block;font-size:24px;font-weight:800}
+.promise small{display:block;margin-top:6px;font-size:18px;color:#b7cbe0}
+.genuine{position:relative;margin-top:30px;display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,#ffcf6b,#ff9f2e);color:#3a2300;border-radius:18px;padding:20px 28px;font-size:22px;font-weight:700}
+.genuine strong{font-size:30px;font-weight:900;white-space:nowrap}
+
+/* 2. 고민 */
+.worry{background:var(--ice)}
+.bubbles{display:flex;flex-direction:column;gap:18px;margin-top:44px}
+.bubble{align-self:flex-start;background:#fff;border-radius:26px 26px 26px 6px;padding:24px 30px;font-size:26px;font-weight:600;box-shadow:0 8px 24px rgba(10,34,64,.08)}
+.bubble:nth-child(2){align-self:flex-end;border-radius:26px 26px 6px 26px}
+.answer{margin-top:50px;background:var(--ink);color:#fff;border-radius:28px;padding:36px;text-align:center;font-size:32px;font-weight:800;line-height:1.45}
+.answer em{font-style:normal;color:var(--mint)}
+
+/* 3. 선택 이유 */
+.reasons{display:flex;flex-direction:column;gap:22px;margin-top:50px}
+.reason{display:grid;grid-template-columns:110px 1fr;gap:26px;align-items:center;border:2px solid var(--line);border-radius:26px;padding:30px 34px}
+.reason .num{width:110px;height:110px;border-radius:30px;background:linear-gradient(135deg,var(--cool),var(--mint));display:grid;place-items:center;color:#fff}
+.reason .num svg{width:56px;height:56px}
+.reason h3{font-size:32px;font-weight:900}
+.reason p{font-size:22px;line-height:1.6;color:var(--sub);margin-top:8px}
+
+/* 4. 진행 과정 */
+.steps{background:linear-gradient(180deg,#fff,var(--ice))}
+.flow{margin-top:50px;display:flex;flex-direction:column;gap:0}
+.flow li{list-style:none;display:grid;grid-template-columns:90px 1fr;gap:24px;align-items:start;padding-bottom:34px;position:relative}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:44px;top:90px;bottom:0;width:2px;background:repeating-linear-gradient(var(--cool) 0 8px,transparent 8px 14px)}
+.flow .dot{width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid var(--cool);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--cool)}
+.flow h3{font-size:30px;font-weight:900;margin-top:12px}
+.flow p{font-size:22px;color:var(--sub);margin-top:6px;line-height:1.55}
+
+/* 5. 기본 설치비 */
+.pill{display:inline-block;background:var(--ink);color:#ffd36b;border-radius:999px;padding:12px 30px;font-size:24px;font-weight:800;margin-bottom:20px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.price{border-radius:26px;background:var(--ice);padding:30px 22px;text-align:center}
+.price .kind{font-size:28px;font-weight:900;color:var(--ink)}
+.price .won{white-space:nowrap;font-size:34px;font-weight:900;color:var(--warm);margin:16px 0 18px}
+.price ul{list-style:none;text-align:left;font-size:18px;line-height:1.5;color:var(--text)}
+.price li{padding:7px 0 7px 26px;position:relative;border-top:1px dashed var(--line)}
+.price li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--cool);border-bottom:3px solid var(--cool);transform:rotate(-45deg)}
+.vat{margin-top:20px;font-size:19px;color:var(--sub);text-align:right}
+
+/* 6. 구매 전 확인 */
+.notice{background:#1c2633;color:#fff}
+.notice h2{font-size:44px}
+.notice ol{margin-top:36px;list-style:none;counter-reset:n}
+.notice li{counter-increment:n;position:relative;padding:22px 0 22px 66px;font-size:23px;line-height:1.55;border-top:1px solid rgba(255,255,255,.14)}
+.notice li::before{content:counter(n);position:absolute;left:0;top:20px;width:44px;height:44px;border-radius:50%;background:var(--warm);color:#1c2633;font-weight:900;font-size:22px;display:grid;place-items:center}
+.notice li b{color:#ffd36b}
+
+/* 7. 추가 설치비 */
+.extra{background:var(--cool)}
+.extra .card{background:#fff;border-radius:32px;padding:56px 44px}
+table{width:100%;border-collapse:collapse;margin-top:34px;font-size:21px}
+th,td{padding:18px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
+th{width:42%;font-weight:800;color:var(--ink)}
+td{color:var(--text)}
+td .ph{white-space:nowrap}
+thead th{background:var(--ink);color:#fff;border:0;font-size:20px}
+thead th:first-child{border-radius:14px 0 0 14px}
+thead th:last-child{border-radius:0 14px 14px 0}
+
+/* 8. 배송 지역 */
+.zones{display:flex;flex-direction:column;gap:14px;margin-top:44px}
+.zone{display:grid;grid-template-columns:170px 1fr;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+.zone .fee{display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff}
+.zone .area{padding:22px 26px;font-size:21px;line-height:1.6}
+
+/* 9. 제품 사양 */
+.spec{background:var(--ice)}
+.model{background:#fff;border-radius:30px;padding:40px;margin-top:34px;box-shadow:0 10px 30px rgba(10,34,64,.07)}
+.model .top{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.photo{height:200px;border-radius:22px;border:3px dashed #a9c4dc;display:grid;place-items:center;text-align:center;color:#7f9bb5;font-size:19px;font-weight:700;background:#f6fbff}
+.model .brand{font-size:20px;font-weight:800;color:var(--cool)}
+.model h3{font-size:34px;font-weight:900;margin:6px 0 14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags>span{background:var(--ink);color:#fff;border-radius:999px;padding:7px 16px;font-size:17px;font-weight:700}
+.tags>span.grade{background:var(--warm)}
+.model table{margin-top:28px;font-size:20px}
+
+/* 10. A/S·상담 */
+.contact{background:linear-gradient(180deg,var(--ink),#081a31);color:#fff;text-align:center;padding-bottom:110px}
+.as{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:46px;text-align:left}
+.as div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:30px}
+.as b{display:block;font-size:26px;font-weight:900;color:var(--mint)}
+.as p{font-size:21px;line-height:1.6;margin-top:10px;color:#d4e3f2}
+.contact .tel{margin-top:56px}
+.hours{position:relative;margin-top:20px;font-size:22px;color:#b7cbe0}
+.thanks{position:relative;margin-top:60px;font-size:36px;font-weight:900}
+</style>
+</head>
+<body>
+
+<!-- ===============================================================
+  노란색 칸(.ph)은 사장님 정보로 바꿔야 하는 자리입니다.
+  바꾼 뒤 render.js를 실행하면 output/ 폴더에 업로드용 JPG가 생깁니다.
+================================================================ -->
+
+<!-- 1. 메인 배너 -->
+<section class="hero dark slice" id="s01">
+  <div class="frost"></div>
+  <div class="brands"><span>삼성</span><span>LG</span><span>캐리어</span><span>냉난방기 전문</span></div>
+  <div class="kicker">에어컨 판매부터 설치까지 한 번에</div>
+  <h1><span class="ph">상호명</span><br>에어컨</h1>
+  <p class="sub">정품 제품, 투명한 설치비, 숙련된 기사의 꼼꼼한 시공.<br>여름이 오기 전에 미리 시원하게 준비하세요.</p>
+  <div class="tel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    <span class="ph">000-0000-0000</span>
+  </div>
+  <div class="promise">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><b>톡톡 상담</b><small>사진만 보내도 견적</small></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><b>친절 상담</b><small>필요한 것만 권해요</small></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>꼼꼼 시공</b><small>설치 후 시운전까지</small></div>
+  </div>
+  <div class="genuine"><strong>100% 정품</strong>제조사 정품만 판매하며, 제조사 A/S를 그대로 받으실 수 있어요.</div>
+</section>
+
+<!-- 2. 고민 -->
+<section class="worry slice" id="s02">
+  <span class="eyebrow">CHECK</span>
+  <h2>에어컨 살 때<br>이런 걱정 하셨죠?</h2>
+  <div class="bubbles">
+    <div class="bubble">“제품값은 싼데, 설치하고 나면 추가비가 왕창 나오면 어쩌지?”</div>
+    <div class="bubble">“우리 집에 어떤 평형이 맞는지 모르겠어요.”</div>
+    <div class="bubble">“설치 끝나고 문제가 생기면 누구한테 연락하죠?”</div>
+  </div>
+  <div class="answer"><span class="ph">상호명</span>은 설치비를 <em>미리 전부 공개</em>하고,<br>설치 뒤에도 <em>끝까지 책임</em>집니다.</div>
+</section>
+
+<!-- 3. 선택 이유 -->
+<section class="slice" id="s03">
+  <span class="eyebrow">WHY US</span>
+  <h2><em>3가지</em> 이유로<br>저희를 선택하세요</h2>
+  <div class="reasons">
+    <div class="reason">
+      <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div><h3>친절한 상담</h3><p>집 구조와 방 크기를 듣고 꼭 맞는 평형과 모델을 골라드려요. 필요 없는 옵션은 권하지 않습니다.</p></div>
+    </div>
+    <div class="reason">
+      <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
+      <div><h3>합리적인 가격</h3><p>기본 설치비와 추가 비용을 이 페이지에 모두 공개합니다. 현장에서 갑자기 늘어나는 비용이 없어요.</p></div>
+    </div>
+    <div class="reason">
+      <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div><h3>꼼꼼한 시공 · 확실한 A/S</h3><p>경력 <span class="ph">00년</span> 전문 기사가 직접 설치하고, 설치 하자는 <span class="ph">0년</span>간 무상으로 봐드려요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 진행 과정 -->
+<section class="steps slice" id="s04">
+  <span class="eyebrow">PROCESS</span>
+  <h2>주문부터 설치까지<br><em>이렇게 진행</em>돼요</h2>
+  <ol class="flow">
+    <li><div class="dot">1</div><div><h3>상담 · 주문</h3><p>톡톡이나 전화로 설치 장소 사진을 보내주시면 예상 비용을 미리 알려드려요.</p></div></li>
+    <li><div class="dot">2</div><div><h3>설치 일정 확정</h3><p>주문 후 <span class="ph">0일</span> 안에 연락드려 원하시는 날짜로 일정을 잡아요.</p></div></li>
+    <li><div class="dot">3</div><div><h3>방문 설치</h3><p>배관·타공·진공작업까지 기준대로 시공하고, 추가 작업은 꼭 먼저 설명드린 뒤 진행해요.</p></div></li>
+    <li><div class="dot">4</div><div><h3>시운전 · 정리</h3><p>냉방 확인과 사용법 안내, 주변 정리까지 마치고 돌아갑니다.</p></div></li>
+  </ol>
+</section>
+
+<!-- 5. 기본 설치비 -->
+<section class="slice" id="s05">
+  <div class="center"><span class="pill">기본 설치비 안내</span>
+  <h2>기본 설치에 <em>이만큼</em> 포함돼요</h2></div>
+  <div class="prices">
+    <div class="price"><div class="kind">벽걸이</div><div class="won"><span class="ph">000,000원</span></div>
+      <ul><li>배관 <span class="ph">5m</span></li><li>벽 타공 1회</li><li>드레인 호스 <span class="ph">3m</span></li><li>타공 캡</li><li>진공 작업</li></ul></div>
+    <div class="price"><div class="kind">스탠드</div><div class="won"><span class="ph">000,000원</span></div>
+      <ul><li>배관 <span class="ph">5m</span></li><li>벽 타공 1회</li><li>드레인 호스 <span class="ph">3m</span></li><li>타공 캡</li><li>진공 작업</li></ul></div>
+    <div class="price"><div class="kind">2in1</div><div class="won"><span class="ph">000,000원</span></div>
+      <ul><li>스탠드 배관 <span class="ph">8m</span></li><li>벽걸이 배관 <span class="ph">5m</span></li><li>벽 타공 2회</li><li>드레인 호스 각 <span class="ph">3m</span></li><li>진공 작업</li></ul></div>
+  </div>
+  <p class="vat">※ 설치비는 <span class="ph">VAT 별도/포함</span>입니다.</p>
+</section>
+
+<!-- 6. 구매 전 확인 -->
+<section class="notice dark slice" id="s06">
+  <h2>구매 전 꼭 확인해 주세요</h2>
+  <ol>
+    <li>판매가는 <b>실내기 + 실외기 제품 가격</b>이며, 기본 설치비는 별도입니다.</li>
+    <li>설치 환경에 따라 <b>추가 비용</b>이 생길 수 있어요. 아래 표에서 미리 확인해 주세요.</li>
+    <li>지역에 따라 <b>배송비</b>가 다릅니다. 배송 지역 안내를 확인해 주세요.</li>
+    <li>단순 변심이나 현장 사정으로 설치가 불가하면 <b>반품비와 왕복 배송비</b>가 발생합니다.</li>
+    <li>설치 전 실외기 놓을 자리와 전원(콘센트) 위치를 확인해 주시면 더 빠르게 설치할 수 있어요.</li>
+  </ol>
+</section>
+
+<!-- 7. 추가 설치비 -->
+<section class="extra slice" id="s07">
+  <div class="card">
+    <div class="center"><span class="pill">추가 설치비 안내</span>
+    <h2>현장에서 놀라지 않게<br><em>미리 공개</em>합니다</h2></div>
+    <table>
+      <thead><tr><th>항목</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><th>배관 추가 (1m당)</th><td>벽걸이 <span class="ph">00,000원</span><br>스탠드 <span class="ph">00,000원</span><br>2in1 <span class="ph">00,000원</span></td></tr>
+        <tr><th>배관 연장 시 냉매 보충</th><td>벽걸이 <span class="ph">00,000원</span><br>스탠드·2in1 <span class="ph">00,000원</span></td></tr>
+        <tr><th>배관 커버 (1m당)</th><td><span class="ph">00,000원</span></td></tr>
+        <tr><th>실외기 앵글</th><td>신규 <span class="ph">000,000원</span><br>2단 <span class="ph">000,000원</span></td></tr>
+        <tr><th>매립 배관 작업</th><td><span class="ph">00,000원~</span> (현장 확인 후 안내)</td></tr>
+        <tr><th>배수 펌프</th><td><span class="ph">000,000원~</span></td></tr>
+        <tr><th>외벽·난간 외부 작업</th><td><span class="ph">00,000원</span></td></tr>
+        <tr><th>대리석·두꺼운 벽 타공</th><td><span class="ph">00,000원</span></td></tr>
+        <tr><th>기존 에어컨 철거</th><td>벽걸이 <span class="ph">00,000원</span><br>스탠드 <span class="ph">00,000원</span></td></tr>
+        <tr><th>엘리베이터 없는 3층 이상</th><td><span class="ph">00,000원</span></td></tr>
+        <tr><th>반품</th><td><span class="ph">00,000원</span> + 왕복 배송비</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8. 배송 지역 -->
+<section class="slice" id="s08">
+  <span class="eyebrow">DELIVERY</span>
+  <h2>지역별 <em>배송비</em> 안내</h2>
+  <p class="lead">설치 가능 지역과 지역별 배송비입니다.</p>
+  <div class="zones">
+    <div class="zone"><div class="fee" style="background:var(--mint)">무료</div><div class="area"><span class="ph">무료 배송 지역 (예: 서울, 인천, 경기 일부)</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--cool)"><span class="ph">0만원</span></div><div class="area"><span class="ph">해당 지역</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--ink2)"><span class="ph">0만원</span></div><div class="area"><span class="ph">해당 지역</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--ink)"><span class="ph">0만원</span></div><div class="area"><span class="ph">해당 지역</span></div></div>
+  </div>
+</section>
+
+<!-- 9. 제품 사양 (모델 수만큼 .model 블록을 복사하세요) -->
+<section class="spec slice" id="s09">
+  <span class="eyebrow">SPEC</span>
+  <h2>제품 사양</h2>
+  <div class="model">
+    <div class="top">
+      <div class="photo">제품 사진<br>넣을 자리</div>
+      <div>
+        <div class="brand"><span class="ph">브랜드</span></div>
+        <h3><span class="ph">제품명 (예: 인버터 벽걸이 에어컨)</span></h3>
+        <div class="tags"><span>벽걸이형</span><span><span class="ph">0평형</span></span><span class="grade"><span class="ph">0등급</span></span></div>
+      </div>
+    </div>
+    <table>
+      <tr><th>모델명</th><td><span class="ph">모델명</span></td></tr>
+      <tr><th>냉방 면적</th><td><span class="ph">00.0㎡</span></td></tr>
+      <tr><th>냉방 능력 / 소비전력</th><td><span class="ph">0,000W</span> / <span class="ph">000W</span></td></tr>
+      <tr><th>에너지효율등급</th><td><span class="ph">0등급</span></td></tr>
+      <tr><th>전원</th><td>단상 220V / 60Hz</td></tr>
+      <tr><th>제조국</th><td><span class="ph">제조국</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 10. A/S · 상담 -->
+<section class="contact dark slice" id="s10">
+  <div class="frost"></div>
+  <span class="eyebrow" style="position:relative">AFTER SERVICE</span>
+  <h2 style="position:relative">설치 후에도<br><em>끝까지</em> 책임집니다</h2>
+  <div class="as" style="position:relative">
+    <div><b>제품 A/S</b><p>제조사 서비스센터에서 정품 A/S를 그대로 받으실 수 있어요.</p></div>
+    <div><b>설치 A/S</b><p>배관 누수 등 설치 하자는 <span class="ph">0년</span>간 저희가 직접 무상으로 처리해 드려요.</p></div>
+  </div>
+  <div class="tel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    <span class="ph">000-0000-0000</span>
+  </div>
+  <p class="hours">상담 시간 <span class="ph">평일 09:00 ~ 18:00</span> · 톡톡 문의 24시간 접수</p>
+  <p class="thanks">시원한 여름, <span class="ph">상호명</span>이 함께할게요.</p>
+</section>
+
+</body>
+</html>
