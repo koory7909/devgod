@@ -204,3 +204,67 @@ em { font-style: normal; font-size: .72rem; background: var(--blue); color: #fff
 @media (max-width: 420px) {
   .cards { grid-template-columns: 1fr; }
 }
+
+/* ===== 메뉴형 구성 (v3) ===== */
+.site-header { position: sticky; top: 0; }
+.header-inner { justify-content: space-between; }
+.header-call { margin-left: auto; }
+.menu { background: var(--navy); }
+.menu-inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.menu-inner::-webkit-scrollbar { display: none; }
+.menu a { flex: 0 0 auto; color: #c9d6ee; padding: 12px 16px; font-weight: 700; font-size: .95rem; white-space: nowrap; border-bottom: 3px solid transparent; }
+.menu a:hover { color: #fff; }
+.menu a.active { color: #fff; border-bottom-color: #5aa8ff; }
+html { scroll-padding-top: 120px; }
+
+.section.first { padding: 40px 0 48px; background: var(--sky); }
+.schedule-grid { margin-top: 0; }
+.hours-card h2 { font-size: 1.4rem; color: #fff; }
+
+/* 예약 · 전화 · 지도 */
+.actions { padding: 40px 0; }
+.actions-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.action { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 26px 16px; border-radius: var(--radius); border: 2px solid var(--line); background: #fff; transition: transform .15s, box-shadow .15s; }
+.action:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,33,83,.1); }
+.action b { font-size: 1.25rem; color: var(--navy); }
+.action small { color: var(--muted); }
+.action-ico { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 6px; background: var(--sky); }
+.action-naver { border-color: #03c75a; }
+.action-naver .action-ico { background: #03c75a; color: #fff; font-weight: 900; font-size: 1.6rem; }
+.action-naver b { color: #029c47; }
+.action-call { background: var(--navy); border-color: var(--navy); }
+.action-call b { color: #fff; }
+.action-call small { color: #b9c6dc; }
+.action-call .action-ico { background: rgba(255,255,255,.15); }
+
+/* 과목 페이지 */
+.page-head { background: var(--sky); padding: 56px 0 48px; }
+.page-head h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); color: var(--navy); }
+.page-head .lead { max-width: 760px; margin: 0; }
+.page-ico { font-size: .9em; }
+.check-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check-list li { background: var(--gray); border-radius: 12px; padding: 16px 18px 16px 48px; position: relative; font-weight: 500; }
+.check-list li::before { content: '✓'; position: absolute; left: 18px; top: 14px; color: var(--blue); font-weight: 900; font-size: 1.1rem; }
+.steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps li { background: #fff; border-radius: var(--radius); padding: 22px; border: 1px solid var(--line); }
+.steps .no { display: block; font-size: 1.6rem; font-weight: 900; color: var(--blue); margin-bottom: 6px; }
+.steps h3 { color: var(--navy); margin-bottom: .3em; }
+.steps p { margin: 0; color: var(--muted); font-size: .93rem; }
+.note-list { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
+.note-list li { margin-bottom: 6px; }
+.page-head + .section, .section + .section { }
+
+@media (max-width: 860px) {
+  .actions-inner { grid-template-columns: 1fr; gap: 10px; }
+  .action { flex-direction: row; text-align: left; padding: 16px 18px; gap: 14px; }
+  .action-ico { margin: 0; flex: 0 0 auto; width: 46px; height: 46px; }
+  .action small { margin-left: auto; font-size: .8rem; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .menu a { padding: 10px 12px; font-size: .9rem; }
+  .header-call { font-size: .85rem; }
+  .section.first { padding: 20px 0 32px; }
+}
+@media (max-width: 560px) {
+  .check-list, .steps { grid-template-columns: 1fr; }
+  .page-head { padding: 36px 0 32px; }
+}
