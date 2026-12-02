@@ -128,6 +128,14 @@ h2 em{font-style:normal;color:var(--cool)}
 .bimg img{max-width:100%;max-height:170px;object-fit:contain}
 .bcard b{font-size:34px;font-weight:900;color:var(--ink)}
 .bcard p{font-size:21px;line-height:1.6;color:var(--sub);margin-top:8px}
+.amap{display:block;width:100%;margin-top:30px}
+.arealist{margin-top:20px;border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.arealist div{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--line)}
+.arealist div:first-child{border-top:0}
+.arealist b{background:var(--ink);color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;padding:20px 0}
+.arealist span{padding:20px 24px;font-size:22px;font-weight:600}
+.arealist .fee b{background:var(--mint);color:var(--ink)}
+.warn{margin-top:24px;background:#fff4e5;border-left:6px solid var(--warm);border-radius:14px;padding:20px 24px;font-size:20px;line-height:1.6;color:#6b3d00;font-weight:600}
 .vat{margin-top:20px;font-size:19px;color:var(--sub);text-align:right}
 
 /* 6. 구매 전 확인 */
@@ -190,7 +198,7 @@ thead th:last-child{border-radius:0 14px 14px 0}
 <section class="hero dark slice" id="s01">
   <div class="frost"></div>
   <div class="brands"><span>삼성</span><span>LG</span><span>캐리어</span><span>벽걸이 에어컨 전문</span></div>
-  <div class="kicker">벽걸이 에어컨 판매부터 설치까지 한 번에</div>
+  <div class="kicker">김포 · 인천 · 고양 · 서울 서부 벽걸이 에어컨 설치</div>
   <h1>우수에어컨</h1>
   <p class="sub">정품 제품, 투명한 설치비,<br>10년 이상 검증된 설치팀의 꼼꼼한 시공.<br>여름이 오기 전에 미리 시원하게 준비하세요.</p>
   <div class="tel">
@@ -267,8 +275,8 @@ thead th:last-child{border-radius:0 14px 14px 0}
     <li>판매가는 <b>실내기 + 실외기 제품 가격</b>이며, 기본 설치비는 별도입니다.</li>
     <li>설치비와 추가 비용은 모두 <b>VAT 별도</b>입니다.</li>
     <li>설치 환경에 따라 <b>추가 비용</b>이 생길 수 있어요. 아래 표에서 미리 확인해 주세요.</li>
-    <li>지역에 따라 <b>배송비</b>가 다릅니다. 배송 지역 안내를 확인해 주세요.</li>
-    <li>단순 변심이나 현장 사정으로 설치가 불가하면 <b>반품비와 지역 배송비</b>가 발생합니다.</li>
+    <li><b>설치 가능 지역</b>은 김포·인천·강화·고양, 서울 강서·양천·은평이에요. 옹진 섬 지역과 그 밖의 지역 주문은 취소될 수 있어요.</li>
+    <li>단순 변심이나 현장 사정으로 설치가 불가하면 <b>반품비</b>가 발생합니다.</li>
     <li>설치 전 실외기 놓을 자리와 전원(콘센트) 위치를 확인해 주시면 더 빠르게 설치할 수 있어요.</li>
   </ol>
 </section>
@@ -296,25 +304,43 @@ thead th:last-child{border-radius:0 14px 14px 0}
         <tr><th>대리석 타공 / 30cm 이상 두꺼운 벽</th><td><span class="tmp">50,000원</span> / <span class="tmp">30,000원</span></td></tr>
         <tr><th>기존 에어컨 철거</th><td><span class="tmp">30,000원</span></td></tr>
         <tr><th>엘리베이터 없는 3층 이상</th><td><span class="tmp">30,000원</span> (5층 이상 <span class="tmp">50,000원</span>)</td></tr>
-        <tr><th>반품</th><td><span class="tmp">40,000원</span> + 지역 배송비</td></tr>
+        <tr><th>반품</th><td><span class="tmp">40,000원</span></td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<!-- 8. 배송 지역 -->
-<section class="slice" id="s08">
-  <span class="eyebrow">DELIVERY</span>
-  <h2>지역별 <em>배송비</em> 안내</h2>
-  <p class="lead">설치 가능 지역과 지역별 배송비입니다.</p>
-  <div class="zones">
-    <div class="zone"><div class="fee" style="background:var(--mint)">무료</div><div class="area"><span class="tmp">서울, 인천, 수원, 성남, 안양, 안산, 용인, 시흥, 의정부, 의왕, 하남 등</span></div></div>
-    <div class="zone"><div class="fee" style="background:#2bb3d6"><span class="tmp">3만원</span></div><div class="area"><span class="tmp">남양주, 경기 광주, 양주, 오산, 용인 처인구, 화성, 파주</span></div></div>
-    <div class="zone"><div class="fee" style="background:var(--cool)"><span class="tmp">5만원</span></div><div class="area"><span class="tmp">강화, 동두천, 이천, 안성, 평택, 포천, 가평, 양평, 여주, 연천 등</span></div></div>
-    <div class="zone"><div class="fee" style="background:#1f6fc0"><span class="tmp">10만원</span></div><div class="area"><span class="tmp">원주, 춘천, 천안, 세종, 충북 대부분, 충남 북부(서산·아산·당진 등)</span></div></div>
-    <div class="zone"><div class="fee" style="background:var(--ink2)"><span class="tmp">12만원</span></div><div class="area"><span class="tmp">대전, 강원 동해안(강릉·속초·동해), 인제·정선·태백, 충남 남부 일부</span></div></div>
-    <div class="zone"><div class="fee" style="background:var(--ink)"><span class="tmp">15만원</span></div><div class="area"><span class="tmp">전남, 전북, 경남, 경북</span></div></div>
+<!-- 8. 설치 지역 -->
+<section class="slice area" id="s08">
+  <span class="eyebrow">SERVICE AREA</span>
+  <h2><em>김포</em>를 중심으로<br>가까운 곳만 설치해요</h2>
+  <p class="lead">멀리 가지 않으니 일정은 빠르고, A/S는 더 빨라요.</p>
+  <svg class="amap" viewBox="0 0 740 470" role="img" aria-label="김포를 중심으로 강화, 인천, 고양, 서울 강서구, 양천구, 은평구까지 설치">
+    <circle cx="370" cy="235" r="205" fill="#e8f4fb"/>
+    <circle cx="370" cy="235" r="130" fill="#d4ebf9"/>
+    <g stroke="#9cc8ea" stroke-width="3" stroke-dasharray="7 8">
+      <line x1="370" y1="235" x2="150" y2="330"/><line x1="370" y1="235" x2="560" y2="95"/>
+      <line x1="370" y1="235" x2="610" y2="250"/><line x1="370" y1="235" x2="560" y2="390"/><line x1="370" y1="235" x2="420" y2="70"/><line x1="370" y1="235" x2="160" y2="130"/>
+    </g>
+    <g font-family="P,sans-serif" font-weight="800" font-size="25" text-anchor="middle">
+      <g><rect x="80" y="304" width="140" height="54" rx="27" fill="#1d8fe1"/><text x="150" y="340" fill="#fff">인천</text></g>
+      <g><rect x="90" y="103" width="140" height="54" rx="27" fill="#1d8fe1"/><text x="160" y="139" fill="#fff">강화</text></g>
+      <g><rect x="350" y="44" width="140" height="54" rx="27" fill="#1d8fe1"/><text x="420" y="80" fill="#fff">고양</text></g>
+      <g><rect x="490" y="122" width="140" height="54" rx="27" fill="#123763" transform="translate(0,-54)"/><text x="560" y="104" fill="#fff">은평구</text></g>
+      <g><rect x="540" y="223" width="140" height="54" rx="27" fill="#123763"/><text x="610" y="259" fill="#fff">강서구</text></g>
+      <g><rect x="470" y="363" width="180" height="54" rx="27" fill="#123763"/><text x="560" y="399" fill="#fff">양천구(목동)</text></g>
+      <circle cx="370" cy="235" r="78" fill="#0a2240"/>
+      <text x="370" y="232" fill="#3fd6c8" font-size="20">우수에어컨</text>
+      <text x="370" y="266" fill="#fff" font-size="34" font-weight="900">김포</text>
+    </g>
+  </svg>
+  <div class="arealist">
+    <div><b>경기</b><span>김포시 전체 · 고양시 전체</span></div>
+    <div><b>인천</b><span>인천시 전체 · 강화군 포함 (옹진 섬 지역 제외)</span></div>
+    <div><b>서울</b><span>강서구 · 양천구(목동) · 은평구</span></div>
+    <div class="fee"><b>배송비</b><span><span class="tmp">설치 지역 모두 무료</span></span></div>
   </div>
+  <p class="warn">위 지역 밖에서는 설치가 어려워요. 주문 전에 꼭 확인해 주세요.<br>애매한 곳은 톡톡이나 전화(010-8393-9735)로 먼저 물어봐 주세요.</p>
 </section>
 
 <!-- 8-1. 취급 브랜드 -->
