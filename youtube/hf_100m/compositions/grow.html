@@ -1,0 +1,54 @@
+<template>
+<style>
+@font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Black.otf"); font-weight: 900; }
+@font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Medium.otf"); font-weight: 500; }
+</style>
+<style>
+#root { position: absolute; inset: 0; font-family: "Noto Sans KR"; color: #fff; overflow: hidden; }
+#grow-label { position: absolute; left: 120px; width: 768px; top: 330px; text-align: center; font-weight: 700; font-size: 72px; color: #dbe9f0; }
+#grow-label b { color: #ffc828; }
+#grow-num { position: absolute; left: 120px; width: 768px; top: 440px; text-align: center; font-weight: 900; font-size: 128px; color: #ffc828; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+#grow-chart { position: absolute; left: 124px; top: 640px; width: 760px; height: 437px; overflow: visible; }
+#grow-cap { position: absolute; left: 120px; width: 768px; top: 1105px; text-align: center; font-weight: 500; font-size: 52px; color: #a9c7d6; }
+#grow-cap b { color: #fff; font-weight: 900; }
+</style>
+<div id="root" data-composition-id="grow" data-width="1080" data-height="1920">
+  <div id="grow-label" class="clip" data-start="0" data-duration="4" data-track-index="0">연 <b>5%</b>로 굴리면</div>
+  <div id="grow-num" class="clip" data-start="0" data-duration="4" data-track-index="0">0년</div>
+  <svg id="grow-chart" class="clip" data-start="0" data-duration="4" data-track-index="0" viewBox="0 0 800 460" data-layout-allow-overflow>
+    <line x1="0" y1="440" x2="800" y2="440" stroke="rgba(169,199,214,.35)" stroke-width="4"/>
+    <line id="grow-goal" x1="0" y1="40" x2="800" y2="40" stroke="#ffc828" stroke-width="4" stroke-dasharray="14 12" opacity=".8"/>
+    <text x="796" y="30" text-anchor="end" fill="#ffc828" font-family="Noto Sans KR" font-weight="900" font-size="32">1억</text>
+    <path id="grow-flat" d="M0,440 L800.0,40.0" fill="none" stroke="rgba(169,199,214,.7)" stroke-width="8" stroke-linecap="round"/>
+    <path id="grow-curve" d="M0,440 L4.0,438.0 L8.0,436.0 L12.0,433.9 L16.0,431.9 L20.0,429.9 L24.0,427.8 L28.0,425.8 L32.0,423.7 L36.0,421.6 L40.0,419.5 L44.0,417.4 L48.0,415.3 L52.0,413.2 L56.0,411.1 L60.0,409.0 L64.0,406.8 L68.0,404.7 L72.0,402.5 L76.0,400.4 L80.0,398.2 L84.0,396.0 L88.0,393.8 L92.0,391.6 L96.0,389.4 L100.0,387.2 L104.0,385.0 L108.0,382.7 L112.0,380.5 L116.0,378.2 L120.0,376.0 L124.0,373.7 L128.0,371.4 L132.0,369.1 L136.0,366.8 L140.0,364.5 L144.0,362.2 L148.0,359.8 L152.0,357.5 L156.0,355.1 L160.0,352.8 L164.0,350.4 L168.0,348.0 L172.0,345.6 L176.0,343.2 L180.0,340.8 L184.0,338.4 L188.0,336.0 L192.0,333.5 L196.0,331.1 L200.0,328.6 L204.0,326.1 L208.0,323.7 L212.0,321.2 L216.0,318.7 L220.0,316.1 L224.0,313.6 L228.0,311.1 L232.0,308.5 L236.0,306.0 L240.0,303.4 L244.0,300.8 L248.0,298.3 L252.0,295.7 L256.0,293.0 L260.0,290.4 L264.0,287.8 L268.0,285.2 L272.0,282.5 L276.0,279.8 L280.0,277.2 L284.0,274.5 L288.0,271.8 L292.0,269.1 L296.0,266.3 L300.0,263.6 L304.0,260.9 L308.0,258.1 L312.0,255.3 L316.0,252.6 L320.0,249.8 L324.0,247.0 L328.0,244.2 L332.0,241.3 L336.0,238.5 L340.0,235.7 L344.0,232.8 L348.0,229.9 L352.0,227.0 L356.0,224.1 L360.0,221.2 L364.0,218.3 L368.0,215.4 L372.0,212.4 L376.0,209.5 L380.0,206.5 L384.0,203.5 L388.0,200.5 L392.0,197.5 L396.0,194.5 L400.0,191.5 L404.0,188.4 L408.0,185.4 L412.0,182.3 L416.0,179.2 L420.0,176.1 L424.0,173.0 L428.0,169.9 L432.0,166.8 L436.0,163.6 L440.0,160.5 L444.0,157.3 L448.0,154.1 L452.0,150.9 L456.0,147.7 L460.0,144.5 L464.0,141.2 L468.0,138.0 L472.0,134.7 L476.0,131.4 L480.0,128.1 L484.0,124.8 L488.0,121.5 L492.0,118.2 L496.0,114.8 L500.0,111.5 L504.0,108.1 L508.0,104.7 L512.0,101.3 L516.0,97.9 L520.0,94.4 L524.0,91.0 L528.0,87.5 L532.0,84.0 L536.0,80.6 L540.0,77.1 L544.0,73.5 L548.0,70.0 L552.0,66.4 L556.0,62.9 L560.0,59.3 L564.0,55.7 L568.0,52.1 L572.0,48.5 L576.0,44.8 L580.0,41.2 L584.0,37.5" fill="none" stroke="#ffc828" stroke-width="12" stroke-linecap="round"/>
+    <circle id="grow-dot" r="18" fill="#ffc828"/>
+  </svg>
+  <div id="grow-cap" class="clip" data-start="0" data-duration="4" data-track-index="0">원금은 <b>7,300만 원</b>만</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const fmt = m => { m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return r ? y + "년 " + r + "개월" : y + "년"; };
+// 실제 계산값: 매월 초 50만 원, 연 5% 월복리 (146개월에 1억 도달), 그냥 모으기 200개월
+const W = 800, H = 400, top = 40, maxM = 200;
+const bal = []; let b = 0; for (let m = 1; m <= 146; m++) { b = (b + 500000) * (1 + 0.05 / 12); bal.push(b); }
+const pt = (m, v) => [(m / maxM) * W, top + H - (v / 1e8) * H];
+const cv = document.querySelector("#grow-curve"), fl = document.querySelector("#grow-flat");
+const L = cv.getTotalLength(), LF = fl.getTotalLength();
+gsap.set(cv, { strokeDasharray: L }); gsap.set(fl, { strokeDasharray: LF });
+tl.fromTo("#grow-label", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0);
+tl.fromTo(fl, { strokeDashoffset: LF }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.out" }, 0.05);
+const c = { m: 0 };
+tl.fromTo(c, { m: 0 }, { m: 146, duration: 1.5, ease: "power2.out", onUpdate: () => {
+  document.querySelector("#grow-num").textContent = fmt(c.m);
+  const i = Math.max(0, Math.min(145, Math.round(c.m) - 1));
+  const [x, y] = c.m < 1 ? [0, top + H] : pt(i + 1, bal[i]);
+  const d = document.querySelector("#grow-dot"); d.setAttribute("cx", x); d.setAttribute("cy", y);
+} }, 0.3);
+tl.fromTo(cv, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 0.3);
+tl.fromTo("#grow-num", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, 1.82);
+tl.fromTo("#grow-cap", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.95);
+tl.fromTo("#grow-num", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 3.75);
+window.__timelines["grow"] = tl;
+</script>
+</template>

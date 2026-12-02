@@ -1,0 +1,35 @@
+<template>
+<style>
+@font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Black.otf"); font-weight: 900; }
+@font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Noto Sans KR"; src: url("assets/fonts/NotoSansKR-Medium.otf"); font-weight: 500; }
+</style>
+<style>
+#root { position: absolute; inset: 0; font-family: "Noto Sans KR"; color: #fff; overflow: hidden; }
+#flat-label { position: absolute; left: 120px; width: 768px; top: 330px; text-align: center; font-weight: 700; font-size: 72px; color: #dbe9f0; }
+#flat-num { position: absolute; left: 120px; width: 768px; top: 440px; text-align: center; font-weight: 900; font-size: 128px; color: #ffc828; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+#flat-jar { position: absolute; left: 354px; top: 650px; width: 300px; height: 400px; border: 6px solid rgba(169,199,214,.6); border-top: none; border-radius: 0 0 40px 40px; overflow: hidden; }
+#flat-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; transform-origin: 50% 100%; background: repeating-linear-gradient(180deg, #ffc828 0 22px, #d99c12 22px 28px); }
+#flat-cap { position: absolute; left: 120px; width: 768px; top: 1085px; text-align: center; font-weight: 500; font-size: 52px; color: #a9c7d6; }
+#flat-cap b { color: #fff; font-weight: 900; }
+</style>
+<div id="root" data-composition-id="flat" data-width="1080" data-height="1920">
+  <div id="flat-label" class="clip" data-start="0" data-duration="4" data-track-index="0">그냥 모으면</div>
+  <div id="flat-num" class="clip" data-start="0" data-duration="4" data-track-index="0">0년</div>
+  <div id="flat-jar" class="clip" data-start="0" data-duration="4" data-track-index="0"><div id="flat-fill"></div></div>
+  <div id="flat-cap" class="clip" data-start="0" data-duration="4" data-track-index="0">원금 <b>1억 원</b> 전부</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const fmt = m => { m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return r ? y + "년 " + r + "개월" : y + "년"; };
+tl.fromTo("#flat-label", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0);
+tl.fromTo("#flat-jar", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+const c = { m: 0 };
+tl.fromTo(c, { m: 0 }, { m: 200, duration: 1.5, ease: "power2.out", onUpdate: () => { document.querySelector("#flat-num").textContent = fmt(c.m); } }, 0.3);
+tl.fromTo("#flat-fill", { scaleY: 0 }, { scaleY: 1, duration: 1.5, ease: "power2.out" }, 0.3);
+tl.fromTo("#flat-num", { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, 1.82);
+tl.fromTo("#flat-cap", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 1.95);
+tl.fromTo("#flat-num", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 3.75);
+window.__timelines["flat"] = tl;
+</script>
+</template>
