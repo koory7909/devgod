@@ -116,6 +116,11 @@ h2 em{font-style:normal;color:var(--cool)}
 .mcard.ask{background:linear-gradient(135deg,var(--cool),var(--mint));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 34px}
 .mcard.ask b{font-size:32px;font-weight:900;line-height:1.3}
 .mcard.ask p{font-size:20px;line-height:1.6;margin-top:16px}
+.lineup{margin-top:34px;background:#fff;border-radius:22px;overflow:hidden;font-size:19px;box-shadow:0 10px 30px rgba(10,34,64,.07)}
+.lineup thead th{border-radius:0!important;text-align:center;font-size:21px;width:auto;padding:18px 10px}
+.lineup tbody th{width:110px;text-align:center;font-size:21px;font-weight:900;background:#f3f8fc;vertical-align:middle}
+.lineup td{text-align:center;font-family:P,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.7;padding:14px 8px;border-left:1px solid var(--line)}
+.lineup td.none{color:#b3c3d3}
 .vat{margin-top:20px;font-size:19px;color:var(--sub);text-align:right}
 
 /* 6. 구매 전 확인 */
@@ -305,63 +310,43 @@ thead th:last-child{border-radius:0 14px 14px 0}
   </div>
 </section>
 
-<!-- 9. 제품 사양 (모델을 늘리거나 줄이려면 .mcard 블록을 복사·삭제하세요) -->
-<section class="spec slice" id="s09">
-  <span class="eyebrow">SPEC</span>
-  <h2>판매 모델 <em>한눈에 보기</em></h2>
-  <p class="lead">모두 벽걸이형 · 단상 220V / 60Hz</p>
-  <div class="mgrid">
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">삼성</div>
-      <h3>인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">6평형</span></span><span class="grade"><span class="tmp">5등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">AR06D1150HZ</span></dd><dt>냉방 면적</dt><dd><span class="tmp">18.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,300W</span></dd><dt>제조국</dt><dd><span class="tmp">중국</span></dd></dl>
-    </div>
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">삼성</div>
-      <h3>무풍 인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">7평형</span></span><span class="grade hi"><span class="tmp">2등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">AR07D9150HZS</span></dd><dt>냉방 면적</dt><dd><span class="tmp">24.4㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,800W</span></dd><dt>제조국</dt><dd><span class="tmp">태국</span></dd></dl>
-    </div>
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">삼성</div>
-      <h3>인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">10평형</span></span><span class="grade"><span class="tmp">3등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">AR50F10D13HS</span></dd><dt>냉방 면적</dt><dd><span class="tmp">31.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">3,900W</span></dd></dl>
-    </div>
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">LG</div>
-      <h3>휘센 인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">6평형</span></span><span class="grade"><span class="tmp">5등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">SQ06EZ1WBS</span></dd><dt>냉방 면적</dt><dd><span class="tmp">18.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,300W</span></dd></dl>
-    </div>
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">캐리어</div>
-      <h3>인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">6평형</span></span><span class="grade"><span class="tmp">5등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">AARB-0062GDWSD</span></dd><dt>냉방 면적</dt><dd><span class="tmp">18.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,300W</span></dd><dt>제조국</dt><dd><span class="tmp">중국</span></dd></dl>
-    </div>
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">캐리어</div>
-      <h3>1등급 인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">8평형</span></span><span class="grade hi"><span class="tmp">1등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">AARB-0081GAWSD</span></dd><dt>냉방 면적</dt><dd><span class="tmp">26㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">3,200W</span></dd></dl>
-    </div>
-    <div class="mcard">
-      <div class="photo">제품 사진</div>
-      <div class="brand">캐리어</div>
-      <h3>1등급 인버터 벽걸이</h3>
-      <div class="tags"><span><span class="tmp">10평형</span></span><span class="grade hi"><span class="tmp">1등급</span></span></div>
-      <dl><dt>모델명</dt><dd><span class="tmp">AARB-0101GAWSD</span></dd><dt>냉방 면적</dt><dd><span class="tmp">32.5㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">4,000W</span></dd></dl>
-    </div>
-    <div class="mcard ask"><b>어떤 모델이<br>맞을지 모르겠다면?</b><p>방 크기와 설치 자리 사진을 톡톡으로 보내주세요. 꼭 맞는 평형과 모델을 골라드려요.</p></div>
-  </div>
+<!-- 9. 판매 모델 (공급가표 기준 벽걸이 전 모델) -->
+<section class="spec slice" id="s09a">
+  <span class="eyebrow">LINEUP</span>
+  <h2>벽걸이 <em>냉방 전용</em> 모델</h2>
+  <p class="lead">여름 냉방만 필요할 때 · 단상 220V</p>
+  <table class="lineup">
+    <thead><tr><th>평형</th><th>LG</th><th>삼성</th><th>캐리어</th></tr></thead>
+    <tbody>
+      <tr><th>6평형</th><td>SQ06EZ1WBS<br>SQ06FJ1WFS<br>SQ06GJ1WFS</td><td>AR06D1150HZ</td><td>AARB-0062FAWSD<br>DARB-0062GDWSD<br>DARB-0061GAWSD</td></tr>
+      <tr><th>7평형</th><td>SQ07GA3WBS<br>SQ07GJ3WES</td><td>AR60F07D12WS<br>AR60F07D11WS</td><td class="none">-</td></tr>
+      <tr><th>8평형</th><td class="none">-</td><td class="none">-</td><td>AARB-0081FAWSD</td></tr>
+      <tr><th>9평형</th><td>SQ09GJ1WAS<br>SQ09GK1WES</td><td>AR60F09D11WS</td><td>DARC-0081CAWSD</td></tr>
+      <tr><th>10평형</th><td>SQ10GJ1WAS</td><td>AR50F10D13HS</td><td>AARB-0102GDWSD</td></tr>
+      <tr><th>11평형</th><td>SQ11GK1WES</td><td>AR60F11D11WS</td><td>DARC-0101CAWSD</td></tr>
+      <tr><th>13평형</th><td>SQ13GK1WAS</td><td>AR60F13D12WS</td><td>DARB-0132GDWSD</td></tr>
+      <tr><th>15평형</th><td class="none">-</td><td>AR60F15D12WS</td><td class="none">-</td></tr>
+      <tr><th>16평형</th><td>SQ16GK1WAS</td><td class="none">-</td><td>DARB-0162GDWSD</td></tr>
+    </tbody>
+  </table>
+  <p class="vat">※ 원하시는 모델이 없으면 문의해 주세요. 옵션에서 모델을 선택하실 수 있어요.</p>
+</section>
+
+<section class="spec slice" id="s09b">
+  <span class="eyebrow">LINEUP</span>
+  <h2>벽걸이 <em>냉난방</em> 모델</h2>
+  <p class="lead">여름엔 냉방, 겨울엔 난방까지 · 단상 220V</p>
+  <table class="lineup">
+    <thead><tr><th>평형</th><th>LG</th><th>삼성</th><th>캐리어</th></tr></thead>
+    <tbody>
+      <tr><th>7평형</th><td>SW07GJ1WAS<br>SW07GK1WES</td><td>AR60F07C14WS<br>AR60F07C12WS<br>AR60F07C11WS</td><td>DARP-0071GAWSD<br>CSV-Q076B<br>CSV-Q077A</td></tr>
+      <tr><th>9평형</th><td>SW09GK1WAS<br>SW09F51EES</td><td>AR60F09C13WS</td><td>DARP-0091GAWSD<br>CSV-Q096B<br>CSV-Q097A</td></tr>
+      <tr><th>11평형</th><td>SW11GK1WAS</td><td>AR60F11C13WS</td><td>DARP-0121GAWSD<br>CSV-Q116B<br>CSV-Q117A</td></tr>
+      <tr><th>13평형</th><td>SW13GK1WAS</td><td>AR60F13C13WS</td><td>DARP-0141GAWSD<br>CSV-Q136B</td></tr>
+      <tr><th>16평형</th><td>SW16FK1WBS</td><td>AR60F16C14WS</td><td>DARP-0161GAWSD<br>CSV-Q166B</td></tr>
+    </tbody>
+  </table>
+  <p class="vat">※ 원하시는 모델이 없으면 문의해 주세요. 옵션에서 모델을 선택하실 수 있어요.</p>
 </section>
 
 <!-- 10. A/S · 상담 -->
