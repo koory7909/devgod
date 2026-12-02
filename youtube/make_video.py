@@ -175,7 +175,7 @@ def draw_coin(d, cx, cy, gold, dark):
     d.ellipse((cx - w / 2 + 18, cy - th + 7, cx + w / 2 - 18, cy - th + h - 7), outline=dark, width=3)
 
 
-def draw_coins(d, t, dur, theme, base_y=1450, piles=5, per_pile=7):
+def draw_coins(d, t, dur, theme, base_y=1450, piles=5, per_pile=7, start_y=1040):
     """동전이 하나씩 떨어져 쌓이는 애니메이션. 바닥 base_y."""
     gold = theme["accent"]
     dark = blend(gold, (60, 40, 0), 0.45)
@@ -190,7 +190,7 @@ def draw_coins(d, t, dur, theme, base_y=1450, piles=5, per_pile=7):
         if dt < 0:
             break
         target = base_y - 40 - level * 16
-        y = min(target, 1040 + 0.5 * 4000 * dt ** 2)  # 본문 아래(1040)에서 중력 낙하
+        y = min(target, start_y + 0.5 * 4000 * dt ** 2)  # 본문 아래(start_y)에서 중력 낙하
         draw_coin(d, x0 + pile * spacing + (level % 2) * 4, y, gold, dark)
 
 
@@ -342,7 +342,8 @@ def render_scene(base, scene, t, dur, theme, idx, total, ep):
     prog = (idx + min(t / dur, 1)) / total
     d.rounded_rectangle((90, bar_y, 90 + int((W - 180) * prog), bar_y + 10), 5, fill=acc)
 
-    a = ease_out(t / 0.5)  # 등장 애니메이션 진행도
+    # 등장 애니메이션 진행도. instant 장면은 0초부터 완전히 보임(쇼츠 첫 프레임용)
+    a = 1.0 if scene.get("instant") else ease_out(t / 0.5)
     slide = int((1 - a) * 80)
 
     if kind == "hook":
@@ -358,7 +359,7 @@ def render_scene(base, scene, t, dur, theme, idx, total, ep):
             d.text(((W - w) / 2, y), ln, font=f, fill=col)
             y += int(f.size * 1.25)
         if scene.get("body"):
-            a2 = ease_out((t - 0.6) / 0.5)
+            a2 = 1.0 if scene.get("instant") else ease_out((t - 0.6) / 0.5)
             fb = font("Medium", 54)
             draw_text_block(d, wrap(d, scene["body"], fb, W - 200), fb, y + 50, sub, a2)
 
@@ -406,12 +407,19 @@ def render_scene(base, scene, t, dur, theme, idx, total, ep):
 
     elif kind == "count":
         # 큰 숫자가 0에서 목표값까지 올라가는 장면
-        ft = font("Black", 84)
-        y = draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, 520 + slide, txt, a)
+        ft = font("Black", scene.get("title_size", 84))
+        y = draw_text_block(d, wrap(d, scene["title"], ft, W - 160), ft, scene.get("top", 520) + slide, txt, a)
         p = ease_out((t - 0.3) / 1.6)
         val = scene["value"] * p
-        s = fmt_won(val) if scene.get("format", "won") == "won" else f"{int(val):,}{scene.get('suffix', '')}"
-        fnum = font("Black", 128)
+        fmt = scene.get("format", "won")
+        if fmt == "won":
+            s = fmt_won(val)
+        elif fmt == "months":  # 개월 수 → 'N년 M개월'
+            mo = int(val)
+            s = f"{mo // 12}년 {mo % 12}개월" if mo % 12 else f"{mo // 12}년"
+        else:
+            s = f"{int(val):,}{scene.get('suffix', '')}"
+        fnum = font("Black", scene.get("num_size", 128))
         while d.textlength(s, font=fnum) > W - 140 and fnum.size > 60:
             fnum = font("Black", fnum.size - 8)
         d.text(((W - d.textlength(s, font=fnum)) / 2, y + 70), s, font=fnum, fill=acc)
@@ -465,7 +473,7 @@ def render_scene(base, scene, t, dur, theme, idx, total, ep):
     if scene.get("icons"):
         draw_icons(img, scene["icons"], t, y=scene.get("icons_y", 300))
     if scene.get("anim") == "coins":
-        draw_coins(d, t, dur, theme)
+        draw_coins(d, t, dur, theme, start_y=scene.get("coins_from", 1040))
 
     # 하단 안전영역(쇼츠 UI 가림) 위에 출처/주의 문구
     if ep.get("disclaimer"):
