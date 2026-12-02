@@ -101,6 +101,8 @@ h2 em{font-style:normal;color:var(--cool)}
 .onecard li{padding:13px 0 13px 34px;position:relative;border-top:1px dashed #c3d6e6}
 .onecard li:first-child{border-top:0}
 .onecard li::before{content:"";position:absolute;left:4px;top:21px;width:14px;height:8px;border-left:3px solid var(--cool);border-bottom:3px solid var(--cool);transform:rotate(-45deg)}
+.tmp{background:#d7ecff;color:#0b4f8a;border-radius:6px;padding:0 6px}
+.dark .tmp,.zone .fee .tmp,.onecard .tmp{background:#bfe3ff;color:#06345c}
 .vat{margin-top:20px;font-size:19px;color:var(--sub);text-align:right}
 
 /* 6. 구매 전 확인 */
@@ -118,7 +120,7 @@ table{width:100%;border-collapse:collapse;margin-top:34px;font-size:21px}
 th,td{padding:18px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
 th{width:42%;font-weight:800;color:var(--ink)}
 td{color:var(--text)}
-td .ph{white-space:nowrap}
+td .ph,td .tmp{white-space:nowrap}
 thead th{background:var(--ink);color:#fff;border:0;font-size:20px}
 thead th:first-child{border-radius:14px 0 0 14px}
 thead th:last-child{border-radius:0 14px 14px 0}
@@ -227,10 +229,10 @@ thead th:last-child{border-radius:0 14px 14px 0}
   <div class="center"><span class="pill">기본 설치비 안내</span>
   <h2>기본 설치에 <em>이만큼</em> 포함돼요</h2></div>
   <div class="onecard">
-    <div class="left"><div class="kind">벽걸이 에어컨</div><div class="lbl">기본 설치비</div><div class="won"><span class="ph">000,000원</span></div></div>
-    <ul><li>냉매 배관 <span class="ph">5m</span></li><li>벽 타공 1회 + 타공 캡</li><li>드레인 호스 <span class="ph">3m</span></li><li>진공 작업</li><li>설치 후 시운전</li></ul>
+    <div class="left"><div class="kind">벽걸이 에어컨</div><div class="lbl">기본 설치비</div><div class="won"><span class="tmp">150,000원</span></div></div>
+    <ul><li>냉매 배관 <span class="tmp">5m</span></li><li>벽 타공 1회 + 타공 캡</li><li>드레인 호스 <span class="tmp">3m</span></li><li>진공 작업</li><li>설치 후 시운전</li></ul>
   </div>
-  <p class="vat">※ 설치비는 <span class="ph">VAT 별도/포함</span>입니다.</p>
+  <p class="vat">※ 설치비는 <span class="tmp">VAT 별도</span>입니다.</p>
 </section>
 
 <!-- 6. 구매 전 확인 -->
@@ -238,9 +240,10 @@ thead th:last-child{border-radius:0 14px 14px 0}
   <h2>구매 전 꼭 확인해 주세요</h2>
   <ol>
     <li>판매가는 <b>실내기 + 실외기 제품 가격</b>이며, 기본 설치비는 별도입니다.</li>
+    <li>설치비와 추가 비용은 모두 <b>VAT 별도</b>입니다.</li>
     <li>설치 환경에 따라 <b>추가 비용</b>이 생길 수 있어요. 아래 표에서 미리 확인해 주세요.</li>
     <li>지역에 따라 <b>배송비</b>가 다릅니다. 배송 지역 안내를 확인해 주세요.</li>
-    <li>단순 변심이나 현장 사정으로 설치가 불가하면 <b>반품비와 왕복 배송비</b>가 발생합니다.</li>
+    <li>단순 변심이나 현장 사정으로 설치가 불가하면 <b>반품비와 지역 배송비</b>가 발생합니다.</li>
     <li>설치 전 실외기 놓을 자리와 전원(콘센트) 위치를 확인해 주시면 더 빠르게 설치할 수 있어요.</li>
   </ol>
 </section>
@@ -253,17 +256,22 @@ thead th:last-child{border-radius:0 14px 14px 0}
     <table>
       <thead><tr><th>항목</th><th>금액</th></tr></thead>
       <tbody>
-        <tr><th>배관 추가 (1m당)</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>배관 연장 시 냉매 보충</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>배관 커버 (1m당)</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>실외기 앵글</th><td>신규 <span class="ph">000,000원</span><br>2단 <span class="ph">000,000원</span></td></tr>
-        <tr><th>매립 배관 작업</th><td><span class="ph">00,000원~</span> (현장 확인 후 안내)</td></tr>
-        <tr><th>배수 펌프</th><td><span class="ph">000,000원~</span></td></tr>
-        <tr><th>외벽·난간 외부 작업</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>대리석·두꺼운 벽 타공</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>기존 에어컨 철거</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>엘리베이터 없는 3층 이상</th><td><span class="ph">00,000원</span></td></tr>
-        <tr><th>반품</th><td><span class="ph">00,000원</span> + 왕복 배송비</td></tr>
+        <tr><th>배관 추가 (1m당)</th><td>9평 이하 <span class="tmp">20,000원</span><br>10평 이상 <span class="tmp">22,000원</span></td></tr>
+        <tr><th>배관 연장 시 냉매 보충 (필수)</th><td><span class="tmp">40,000원</span></td></tr>
+        <tr><th>주름관 특수 배관 (1m당)</th><td><span class="tmp">30,000원</span></td></tr>
+        <tr><th>배관 커버 (1m당)</th><td><span class="tmp">30,000원</span></td></tr>
+        <tr><th>드레인 호스 3m 초과 (1m당)</th><td><span class="tmp">3,000원</span></td></tr>
+        <tr><th>실외기 앵글</th><td>신규 10평 이하 <span class="tmp">110,000원</span><br>신규 11평 이상 <span class="tmp">130,000원</span><br>2단 앵글 <span class="tmp">200,000원</span><br>보유 앵글 재사용 <span class="tmp">50,000원</span></td></tr>
+        <tr><th>실외기 베이스</th><td>신규 <span class="tmp">50,000원</span> · 보유 <span class="tmp">20,000원~</span></td></tr>
+        <tr><th>매립 배관 작업</th><td>용접 <span class="tmp">20,000원</span><br>질소 세척 <span class="tmp">50,000원</span><br>냉매 보충 <span class="tmp">40,000원</span></td></tr>
+        <tr><th>배수 펌프</th><td>일반 6m <span class="tmp">120,000원</span><br>일반 8m <span class="tmp">150,000원</span><br>무소음 8m <span class="tmp">200,000원</span></td></tr>
+        <tr><th>천장 작업</th><td><span class="tmp">100,000원</span></td></tr>
+        <tr><th>외벽·난간 외부 작업 (2층 이상)</th><td><span class="tmp">30,000원</span></td></tr>
+        <tr><th>사다리 작업</th><td><span class="tmp">30,000원</span></td></tr>
+        <tr><th>대리석 타공 / 30cm 이상 두꺼운 벽</th><td><span class="tmp">50,000원</span> / <span class="tmp">30,000원</span></td></tr>
+        <tr><th>기존 에어컨 철거</th><td><span class="tmp">30,000원</span></td></tr>
+        <tr><th>엘리베이터 없는 3층 이상</th><td><span class="tmp">30,000원</span> (5층 이상 <span class="tmp">50,000원</span>)</td></tr>
+        <tr><th>반품</th><td><span class="tmp">40,000원</span> + 지역 배송비</td></tr>
       </tbody>
     </table>
   </div>
@@ -275,10 +283,12 @@ thead th:last-child{border-radius:0 14px 14px 0}
   <h2>지역별 <em>배송비</em> 안내</h2>
   <p class="lead">설치 가능 지역과 지역별 배송비입니다.</p>
   <div class="zones">
-    <div class="zone"><div class="fee" style="background:var(--mint)">무료</div><div class="area"><span class="ph">무료 배송 지역 (예: 서울, 인천, 경기 일부)</span></div></div>
-    <div class="zone"><div class="fee" style="background:var(--cool)"><span class="ph">0만원</span></div><div class="area"><span class="ph">해당 지역</span></div></div>
-    <div class="zone"><div class="fee" style="background:var(--ink2)"><span class="ph">0만원</span></div><div class="area"><span class="ph">해당 지역</span></div></div>
-    <div class="zone"><div class="fee" style="background:var(--ink)"><span class="ph">0만원</span></div><div class="area"><span class="ph">해당 지역</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--mint)">무료</div><div class="area"><span class="tmp">서울, 인천, 수원, 성남, 안양, 안산, 용인, 시흥, 의정부, 의왕, 하남 등</span></div></div>
+    <div class="zone"><div class="fee" style="background:#2bb3d6"><span class="tmp">3만원</span></div><div class="area"><span class="tmp">남양주, 경기 광주, 양주, 오산, 용인 처인구, 화성, 파주</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--cool)"><span class="tmp">5만원</span></div><div class="area"><span class="tmp">강화, 동두천, 이천, 안성, 평택, 포천, 가평, 양평, 여주, 연천 등</span></div></div>
+    <div class="zone"><div class="fee" style="background:#1f6fc0"><span class="tmp">10만원</span></div><div class="area"><span class="tmp">원주, 춘천, 천안, 세종, 충북 대부분, 충남 북부(서산·아산·당진 등)</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--ink2)"><span class="tmp">12만원</span></div><div class="area"><span class="tmp">대전, 강원 동해안(강릉·속초·동해), 인제·정선·태백, 충남 남부 일부</span></div></div>
+    <div class="zone"><div class="fee" style="background:var(--ink)"><span class="tmp">15만원</span></div><div class="area"><span class="tmp">전남, 전북, 경남, 경북</span></div></div>
   </div>
 </section>
 

@@ -16,7 +16,7 @@ const outDir = path.join(__dirname, preview ? 'preview' : 'output');
   await page.goto('file://' + path.join(__dirname, 'detail.html'));
   await page.evaluate(() => document.fonts.ready);
   if (!preview) {
-    await page.addStyleTag({ content: '.ph{background:none!important;color:inherit!important;padding:0!important}' });
+    await page.addStyleTag({ content: '.ph,.tmp{background:none!important;color:inherit!important;padding:0!important}' });
   }
   const slices = await page.$$('section.slice');
   for (let i = 0; i < slices.length; i++) {
