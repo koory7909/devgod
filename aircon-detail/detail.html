@@ -103,6 +103,19 @@ h2 em{font-style:normal;color:var(--cool)}
 .onecard li::before{content:"";position:absolute;left:4px;top:21px;width:14px;height:8px;border-left:3px solid var(--cool);border-bottom:3px solid var(--cool);transform:rotate(-45deg)}
 .tmp{background:#d7ecff;color:#0b4f8a;border-radius:6px;padding:0 6px}
 .dark .tmp,.zone .fee .tmp,.onecard .tmp{background:#bfe3ff;color:#06345c}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.mcard{background:#fff;border-radius:26px;padding:26px;box-shadow:0 10px 30px rgba(10,34,64,.07)}
+.mcard .photo{height:150px;font-size:17px;margin-bottom:20px}
+.mcard .brand{font-size:18px;font-weight:800;color:var(--cool)}
+.mcard h3{font-size:25px;font-weight:900;margin:4px 0 12px}
+.mcard .tags>span.grade.hi{background:#e5484d}
+.mcard dl{display:grid;grid-template-columns:96px 1fr;margin-top:16px;font-size:18px;border-top:1px solid var(--line)}
+.mcard dt,.mcard dd{padding:10px 0;border-bottom:1px solid var(--line)}
+.mcard dt{font-weight:800;color:var(--ink)}
+.tags .tmp{background:none;color:inherit;padding:0}
+.mcard.ask{background:linear-gradient(135deg,var(--cool),var(--mint));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px 34px}
+.mcard.ask b{font-size:32px;font-weight:900;line-height:1.3}
+.mcard.ask p{font-size:20px;line-height:1.6;margin-top:16px}
 .vat{margin-top:20px;font-size:19px;color:var(--sub);text-align:right}
 
 /* 6. 구매 전 확인 */
@@ -207,7 +220,7 @@ thead th:last-child{border-radius:0 14px 14px 0}
     </div>
     <div class="reason">
       <div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-      <div><h3>꼼꼼한 시공 · 확실한 A/S</h3><p>경력 <span class="ph">00년</span> 전문 기사가 직접 설치하고, 설치 하자는 <span class="ph">0년</span>간 무상으로 봐드려요.</p></div>
+      <div><h3>꼼꼼한 시공 · 확실한 A/S</h3><p>경력 <span class="ph">00년</span> 전문 기사가 직접 설치하고, 설치 하자는 <span class="tmp">1년</span>간 무상으로 봐드려요.</p></div>
     </div>
   </div>
 </section>
@@ -218,7 +231,7 @@ thead th:last-child{border-radius:0 14px 14px 0}
   <h2>주문부터 설치까지<br><em>이렇게 진행</em>돼요</h2>
   <ol class="flow">
     <li><div class="dot">1</div><div><h3>상담 · 주문</h3><p>톡톡이나 전화로 설치 장소 사진을 보내주시면 예상 비용을 미리 알려드려요.</p></div></li>
-    <li><div class="dot">2</div><div><h3>설치 일정 확정</h3><p>주문 후 <span class="ph">0일</span> 안에 연락드려 원하시는 날짜로 일정을 잡아요.</p></div></li>
+    <li><div class="dot">2</div><div><h3>설치 일정 확정</h3><p>주문 후 <span class="tmp">1일</span> 안에 연락드려 원하시는 날짜로 일정을 잡아요.</p></div></li>
     <li><div class="dot">3</div><div><h3>방문 설치</h3><p>배관·타공·진공작업까지 기준대로 시공하고, 추가 작업은 꼭 먼저 설명드린 뒤 진행해요.</p></div></li>
     <li><div class="dot">4</div><div><h3>시운전 · 정리</h3><p>냉방 확인과 사용법 안내, 주변 정리까지 마치고 돌아갑니다.</p></div></li>
   </ol>
@@ -292,27 +305,62 @@ thead th:last-child{border-radius:0 14px 14px 0}
   </div>
 </section>
 
-<!-- 9. 제품 사양 (모델 수만큼 .model 블록을 복사하세요) -->
+<!-- 9. 제품 사양 (모델을 늘리거나 줄이려면 .mcard 블록을 복사·삭제하세요) -->
 <section class="spec slice" id="s09">
   <span class="eyebrow">SPEC</span>
-  <h2>제품 사양</h2>
-  <div class="model">
-    <div class="top">
-      <div class="photo">제품 사진<br>넣을 자리</div>
-      <div>
-        <div class="brand"><span class="ph">브랜드</span></div>
-        <h3><span class="ph">제품명 (예: 인버터 벽걸이 에어컨)</span></h3>
-        <div class="tags"><span>벽걸이형</span><span><span class="ph">0평형</span></span><span class="grade"><span class="ph">0등급</span></span></div>
-      </div>
+  <h2>판매 모델 <em>한눈에 보기</em></h2>
+  <p class="lead">모두 벽걸이형 · 단상 220V / 60Hz</p>
+  <div class="mgrid">
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">삼성</div>
+      <h3>인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">6평형</span></span><span class="grade"><span class="tmp">5등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">AR06D1150HZ</span></dd><dt>냉방 면적</dt><dd><span class="tmp">18.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,300W</span></dd><dt>제조국</dt><dd><span class="tmp">중국</span></dd></dl>
     </div>
-    <table>
-      <tr><th>모델명</th><td><span class="ph">모델명</span></td></tr>
-      <tr><th>냉방 면적</th><td><span class="ph">00.0㎡</span></td></tr>
-      <tr><th>냉방 능력 / 소비전력</th><td><span class="ph">0,000W</span> / <span class="ph">000W</span></td></tr>
-      <tr><th>에너지효율등급</th><td><span class="ph">0등급</span></td></tr>
-      <tr><th>전원</th><td>단상 220V / 60Hz</td></tr>
-      <tr><th>제조국</th><td><span class="ph">제조국</span></td></tr>
-    </table>
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">삼성</div>
+      <h3>무풍 인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">7평형</span></span><span class="grade hi"><span class="tmp">2등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">AR07D9150HZS</span></dd><dt>냉방 면적</dt><dd><span class="tmp">24.4㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,800W</span></dd><dt>제조국</dt><dd><span class="tmp">태국</span></dd></dl>
+    </div>
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">삼성</div>
+      <h3>인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">10평형</span></span><span class="grade"><span class="tmp">3등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">AR50F10D13HS</span></dd><dt>냉방 면적</dt><dd><span class="tmp">31.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">3,900W</span></dd></dl>
+    </div>
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">LG</div>
+      <h3>휘센 인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">6평형</span></span><span class="grade"><span class="tmp">5등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">SQ06EZ1WBS</span></dd><dt>냉방 면적</dt><dd><span class="tmp">18.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,300W</span></dd></dl>
+    </div>
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">캐리어</div>
+      <h3>인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">6평형</span></span><span class="grade"><span class="tmp">5등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">AARB-0062GDWSD</span></dd><dt>냉방 면적</dt><dd><span class="tmp">18.7㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">2,300W</span></dd><dt>제조국</dt><dd><span class="tmp">중국</span></dd></dl>
+    </div>
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">캐리어</div>
+      <h3>1등급 인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">8평형</span></span><span class="grade hi"><span class="tmp">1등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">AARB-0081GAWSD</span></dd><dt>냉방 면적</dt><dd><span class="tmp">26㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">3,200W</span></dd></dl>
+    </div>
+    <div class="mcard">
+      <div class="photo">제품 사진</div>
+      <div class="brand">캐리어</div>
+      <h3>1등급 인버터 벽걸이</h3>
+      <div class="tags"><span><span class="tmp">10평형</span></span><span class="grade hi"><span class="tmp">1등급</span></span></div>
+      <dl><dt>모델명</dt><dd><span class="tmp">AARB-0101GAWSD</span></dd><dt>냉방 면적</dt><dd><span class="tmp">32.5㎡</span></dd><dt>냉방 능력</dt><dd><span class="tmp">4,000W</span></dd></dl>
+    </div>
+    <div class="mcard ask"><b>어떤 모델이<br>맞을지 모르겠다면?</b><p>방 크기와 설치 자리 사진을 톡톡으로 보내주세요. 꼭 맞는 평형과 모델을 골라드려요.</p></div>
   </div>
 </section>
 
@@ -323,13 +371,13 @@ thead th:last-child{border-radius:0 14px 14px 0}
   <h2 style="position:relative">설치 후에도<br><em>끝까지</em> 책임집니다</h2>
   <div class="as" style="position:relative">
     <div><b>제품 A/S</b><p>제조사 서비스센터에서 정품 A/S를 그대로 받으실 수 있어요.</p></div>
-    <div><b>설치 A/S</b><p>배관 누수 등 설치 하자는 <span class="ph">0년</span>간 저희가 직접 무상으로 처리해 드려요.</p></div>
+    <div><b>설치 A/S</b><p>배관 누수 등 설치 하자는 <span class="tmp">1년</span>간 저희가 직접 무상으로 처리해 드려요.</p></div>
   </div>
   <div class="tel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
     <span class="ph">000-0000-0000</span>
   </div>
-  <p class="hours">상담 시간 <span class="ph">평일 09:00 ~ 18:00</span> · 톡톡 문의 24시간 접수</p>
+  <p class="hours">상담 시간 <span class="tmp">평일 09:00 ~ 18:00</span> · 톡톡 문의 24시간 접수</p>
   <p class="thanks">시원한 여름, 우수에어컨이 함께할게요.</p>
 </section>
 
