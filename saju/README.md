@@ -6,7 +6,18 @@
 |---|---|
 | `saju_calc.py` | 만세력 계산: 사주팔자, 십신, 지장간, 12운성, 오행, 합충형, 공망, 대운, 세운 |
 | `agent.py` | 상담가 '단비'. 계산 결과를 도구로 받아 대화로 풀이 |
+| `server.py` + `web/index.html` | 웹페이지: 입력하면 사주표·오행·대운·세운을 바로 보여줌 (API 키 필요 없음) |
 | `test_saju.py` | 절기 경계, 서머타임, 음력 윤달, 에이전트 루프 테스트 |
+
+## 웹페이지
+
+```bash
+cd saju
+pip install lunar-python
+python server.py
+```
+
+브라우저에서 http://localhost:8000 을 엽니다. 외부에 공개할 때는 `HOST=0.0.0.0`과 `PORT`를 지정하고, Render·Railway·Fly.io 같은 Python 호스팅에 올리면 됩니다. 계산은 서버의 `saju_calc.py`가 하고, 입력한 생년월일은 저장하거나 로그에 남기지 않습니다.
 
 ## 실행
 

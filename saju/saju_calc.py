@@ -214,7 +214,11 @@ def calculate_saju(
                      "절기가 바뀌는 날이거나 자정 무렵이면 연·월·일주가 달라질 수 있습니다.")
 
     if calendar.lower() in ("lunar", "음력"):
-        solar_date = Lunar.fromYmdHms(y, -m if is_leap_month else m, d, hh, mm, 0).getSolar()
+        try:
+            solar_date = Lunar.fromYmdHms(y, -m if is_leap_month else m, d, hh, mm, 0).getSolar()
+        except Exception as e:  # lunar-python은 잘못된 음력 날짜에 일반 Exception을 던진다
+            raise ValueError(f"존재하지 않는 음력 날짜입니다: {y}-{m:02d}-{d:02d}"
+                             f"{' (윤달)' if is_leap_month else ''}") from e
         civil = datetime(solar_date.getYear(), solar_date.getMonth(), solar_date.getDay(), hh, mm)
         notes.append(f"음력 {y}-{m:02d}-{d:02d}{' (윤달)' if is_leap_month else ''} "
                      f"→ 양력 {civil:%Y-%m-%d}")
