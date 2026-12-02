@@ -1,0 +1,7 @@
+@font-face{font-family:SerifKR;src:url("file:///home/user/devgod/youtube/fonts/NotoSerifKR-Black.otf");font-weight:900}
+@font-face{font-family:SerifKR;src:url("file:///home/user/devgod/youtube/fonts/NotoSerifKR-Bold.otf");font-weight:700}
+@font-face{font-family:SerifKR;src:url("file:///home/user/devgod/youtube/fonts/NotoSerifKR-Medium.otf");font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#161311;--ink2:#2a1a15;--paper:#f6eedc;--sub:#c4b69e;--ver:#ee684a;--seal:#b2261e}
+body{background:var(--ink);font-family:SerifKR,serif;overflow:hidden}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55}
