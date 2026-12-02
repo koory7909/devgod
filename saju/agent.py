@@ -9,13 +9,14 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 
 import anthropic
 
 from saju_calc import CITY_LONGITUDE, calculate_saju, format_chart, period_pillars
 
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("SAJU_MODEL", "claude-opus-5-5")
 
 SYSTEM_PROMPT = """당신은 따뜻하고 차분한 명리학 상담가 '단비'입니다. 한국어로 상담합니다.
 
@@ -92,8 +93,8 @@ TOOLS = [
 ]
 
 
-def run_tool(name: str, args: dict) -> tuple[str, bool]:
-    """도구 실행. (결과 문자열, 오류 여부)"""
+def run_tool(name: str, args: dict) -> tuple[str, bool, dict | None]:
+    """도구 실행. (모델에 돌려줄 문자열, 오류 여부, 계산 결과 dict)"""
     try:
         if name == "calculate_saju":
             r = calculate_saju(
@@ -106,55 +107,79 @@ def run_tool(name: str, args: dict) -> tuple[str, bool]:
                 yajasi=bool(args.get("yajasi", False)),
                 target_year=args.get("target_year"),
             )
-            print("\n" + format_chart(r) + "\n", file=sys.stderr)
-            return json.dumps(r, ensure_ascii=False), False
+            return json.dumps(r, ensure_ascii=False), False, r
         if name == "get_period_pillars":
             r = period_pillars(args["year"], args.get("month"), args.get("day_stem"))
-            return json.dumps(r, ensure_ascii=False), False
-        return f"알 수 없는 도구: {name}", True
+            return json.dumps(r, ensure_ascii=False), False, r
+        return f"알 수 없는 도구: {name}", True, None
     except (KeyError, ValueError, TypeError) as e:
-        return f"입력 오류: {e}. 날짜는 YYYY-MM-DD, 시각은 HH:MM 형식인지 확인하세요.", True
+        return f"입력 오류: {e}. 날짜는 YYYY-MM-DD, 시각은 HH:MM 형식인지 확인하세요.", True, None
 
 
-def chat_turn(client: anthropic.Anthropic, messages: list) -> None:
-    """사용자 한 턴: 도구 호출이 끝날 때까지 반복하며 답변을 스트리밍 출력한다."""
-    while True:
+def stream_turn(client, messages: list, max_tokens: int = 16000, max_rounds: int = 6):
+    """사용자 한 턴을 처리하며 이벤트를 하나씩 내보낸다.
+
+    ("text", 문자열)          답변 조각
+    ("tool", 이름, 결과 dict)  도구 실행 결과 (오류면 None)
+    ("stop", 사유)            end_turn / refusal / max_tokens / max_rounds
+
+    messages는 제자리에서 갱신된다. 예외가 나면 호출한 쪽이 이 턴을 되돌려야 한다.
+    """
+    for _ in range(max_rounds):
         with client.beta.messages.stream(
             model=MODEL,
-            max_tokens=16000,
+            max_tokens=max_tokens,
             system=[{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
             tools=TOOLS,
             messages=messages,
+            cache_control={"type": "ephemeral"},   # 대화 앞부분을 캐시해 비용을 줄인다
             output_config={"effort": "medium"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         ) as stream:
             for text in stream.text_stream:
-                print(text, end="", flush=True)
+                yield ("text", text)
             response = stream.get_final_message()
 
         # thinking·fallback 블록까지 그대로 이어 붙여야 다음 요청에서 맥락이 유지된다.
         messages.append({"role": "assistant", "content": response.content})
 
-        if response.stop_reason == "refusal":
-            print("\n[이 요청에는 답변할 수 없습니다. 질문을 바꿔 주세요.]")
-            return
-        if response.stop_reason == "max_tokens":
-            print("\n[답변이 길어 중간에 끊겼습니다. '이어서'라고 입력하면 계속합니다.]")
-            return
         if response.stop_reason == "pause_turn":
             continue
         if response.stop_reason != "tool_use":
-            print()
+            yield ("stop", response.stop_reason)
             return
 
         results = []
         for block in response.content:
             if block.type == "tool_use":
-                content, is_error = run_tool(block.name, block.input)
+                content, is_error, data = run_tool(block.name, block.input)
+                yield ("tool", block.name, data)
                 results.append({"type": "tool_result", "tool_use_id": block.id,
                                 "content": content, "is_error": is_error})
         messages.append({"role": "user", "content": results})
+    yield ("stop", "max_rounds")
+
+
+STOP_MESSAGES = {
+    "refusal": "이 요청에는 답변할 수 없습니다. 질문을 바꿔 주세요.",
+    "max_tokens": "답변이 길어 중간에 끊겼습니다. '이어서'라고 입력하면 계속합니다.",
+    "max_rounds": "계산이 길어져 여기서 멈췄습니다. 질문을 조금 더 구체적으로 해 주세요.",
+}
+
+
+def chat_turn(client, messages: list) -> None:
+    """터미널용: 한 턴의 답변을 출력한다."""
+    for event in stream_turn(client, messages):
+        if event[0] == "text":
+            print(event[1], end="", flush=True)
+        elif event[0] == "tool" and event[1] == "calculate_saju" and event[2]:
+            print("\n" + format_chart(event[2]) + "\n", file=sys.stderr)
+        elif event[0] == "stop":
+            if event[1] in STOP_MESSAGES:
+                print(f"\n[{STOP_MESSAGES[event[1]]}]")
+            else:
+                print()
 
 
 def main() -> None:

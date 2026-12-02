@@ -1,0 +1,25 @@
+# Render Blueprint — https://render.com 에서 New > Blueprint 로 이 저장소를 연결하면 사주 사이트가 배포된다.
+services:
+  - type: web
+    name: saju
+    runtime: python
+    rootDir: saju
+    plan: free            # 항상 깨어 있게 하려면 starter(유료)로 바꾼다
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false       # 배포할 때 Render 화면에서 직접 입력 (저장소에 넣지 않는다)
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: RATE_PER_HOUR
+        value: "20"
+      - key: DAILY_LIMIT
+        value: "300"
+      - key: MAX_TURNS_PER_SESSION
+        value: "12"

@@ -71,3 +71,66 @@ class AgentLoopTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeClaude:
+    """도구 호출 1번 → 답변 1번을 흉내 내는 가짜 클라이언트."""
+
+    def __init__(self):
+        self.calls = 0
+        self.beta = NS(messages=NS(stream=self._stream))
+
+    def _stream(self, **kw):
+        self.calls += 1
+        msgs = kw["messages"]
+        if isinstance(msgs[-1]["content"], str) and "제 정보예요" in msgs[-1]["content"]:
+            return FakeStream(NS(stop_reason="tool_use", content=[NS(type="tool_use", id="t1", name="calculate_saju", input={
+                "birth_date": "1990-02-04", "calendar": "solar", "is_leap_month": False,
+                "birth_time": "10:30", "gender": "남", "birth_place": "서울"})]))
+        return FakeStream(NS(stop_reason="end_turn", content=[NS(type="text", text="## 풀이\n**경금** 일간입니다.")]))
+
+
+class ChatServerTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import threading
+        from http.server import ThreadingHTTPServer
+        import server
+        cls.fake = FakeClaude()
+        server.chat_client = lambda: cls.fake
+        cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.url = f"http://127.0.0.1:{cls.httpd.server_address[1]}"
+        threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+
+    def post(self, body):
+        import json
+        import urllib.error
+        import urllib.request
+        req = urllib.request.Request(self.url + "/api/chat", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                events = [json.loads(line[6:]) for line in r.read().decode().split("\n") if line.startswith("data: ")]
+                return r.status, events
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def test_start_and_follow_up(self):
+        birth = {"birth_date": "1990-02-04", "calendar": "solar", "birth_time": "10:30",
+                 "gender": "남", "birth_place": "서울"}
+        status, events = self.post({"birth": birth})
+        self.assertEqual(status, 200)
+        types = [e["type"] for e in events]
+        self.assertEqual(types, ["session", "tool", "text", "done"])
+        sid = events[0]["id"]
+        status, events = self.post({"session_id": sid, "message": "올해 직업운은?"})
+        self.assertEqual([e["type"] for e in events], ["session", "text", "done"])
+
+    def test_rejects_bad_input(self):
+        self.assertEqual(self.post({"birth": {"birth_date": "x"}})[0], 400)
+        self.assertEqual(self.post({"session_id": "nope", "message": "hi"})[0], 410)
+        self.assertEqual(self.post({"birth": {}, "message": "가" * 501})[0], 400)
