@@ -5,25 +5,222 @@
   "days": 10,
   "notes": "남섬 에피소드의 픽턴에서 페리로 웰링턴에 도착하며 시작. 좌표는 대략값이라 렌더링 전에 확인할 것.",
   "stops": [
-    {"id": "wlg", "name_ko": "웰링턴", "name_en": "Wellington", "lat": -41.2866, "lon": 174.7756, "day": 1, "highlight": "케이블카, 테파파 박물관, 항구"},
-    {"id": "tongariro", "name_ko": "통가리로", "name_en": "Tongariro National Park", "lat": -39.1560, "lon": 175.6320, "day": 2, "highlight": "알파인 크로싱, 나우루호에 산(운명의 산)"},
-    {"id": "taupo", "name_ko": "타우포", "name_en": "Taupo", "lat": -38.6857, "lon": 176.0702, "day": 3, "highlight": "뉴질랜드 최대 호수, 후카 폭포"},
-    {"id": "rotorua", "name_ko": "로토루아", "name_en": "Rotorua", "lat": -38.1368, "lon": 176.2497, "day": 4, "highlight": "지열 지대, 마오리 문화 체험"},
-    {"id": "hobbiton", "name_ko": "호빗턴", "name_en": "Hobbiton Movie Set, Matamata", "lat": -37.8721, "lon": 175.6830, "day": 5, "highlight": "반지의 제왕 촬영지"},
-    {"id": "waitomo", "name_ko": "와이토모", "name_en": "Waitomo Caves", "lat": -38.2606, "lon": 175.1031, "day": 6, "highlight": "반딧불이 동굴"},
-    {"id": "auckland", "name_ko": "오클랜드", "name_en": "Auckland", "lat": -36.8485, "lon": 174.7633, "day": 7, "highlight": "스카이타워, 항구, 화산 전망대"},
-    {"id": "boi", "name_ko": "베이 오브 아일랜즈", "name_en": "Bay of Islands (Paihia)", "lat": -35.2820, "lon": 174.0910, "day": 8, "highlight": "144개 섬, 돌고래 크루즈"},
-    {"id": "reinga", "name_ko": "케이프 레잉가", "name_en": "Cape Reinga", "lat": -34.4296, "lon": 172.6806, "day": 9, "highlight": "태평양과 태즈먼해가 만나는 끝, 등대"}
+    {
+      "id": "wlg",
+      "name_ko": "웰링턴",
+      "name_en": "Wellington",
+      "lat": -41.2866,
+      "lon": 174.7756,
+      "day": 1,
+      "highlight": "케이블카, 테파파 박물관, 항구",
+      "description_ko": "뉴질랜드의 수도. 바람 많은 항구 도시로 카페 문화가 강하고, 테파파 박물관과 케이블카가 대표 명소다.",
+      "food": [
+        {
+          "name": "Fidel's Cafe",
+          "kind": "카페",
+          "note": "쿠바 스트리트의 대표 카페"
+        },
+        {
+          "name": "Ortega Fish Shack",
+          "kind": "해산물",
+          "note": "신선한 현지 생선 요리"
+        }
+      ]
+    },
+    {
+      "id": "tongariro",
+      "name_ko": "통가리로",
+      "name_en": "Tongariro National Park",
+      "lat": -39.156,
+      "lon": 175.632,
+      "day": 2,
+      "highlight": "알파인 크로싱, 나우루호에 산(운명의 산)",
+      "description_ko": "활화산 지대. 하루 코스 알파인 크로싱과 영화에서 '운명의 산'으로 나온 나우루호에 산이 있다.",
+      "food": [
+        {
+          "name": "Utopia Café (오후네)",
+          "kind": "카페",
+          "note": "트레킹 전후에 들르기 좋은 마을 카페"
+        }
+      ]
+    },
+    {
+      "id": "taupo",
+      "name_ko": "타우포",
+      "name_en": "Taupo",
+      "lat": -38.6857,
+      "lon": 176.0702,
+      "day": 3,
+      "highlight": "뉴질랜드 최대 호수, 후카 폭포",
+      "description_ko": "분화구가 만든 뉴질랜드 최대 호수. 후카 폭포의 푸른 물줄기가 인상적이다.",
+      "food": [
+        {
+          "name": "Replete Café",
+          "kind": "카페",
+          "note": "타우포에서 오래 사랑받는 인기 카페"
+        },
+        {
+          "name": "Huka Prawn Park",
+          "kind": "새우 체험",
+          "note": "새우 낚시와 요리를 즐기는 체험형 장소"
+        }
+      ]
+    },
+    {
+      "id": "rotorua",
+      "name_ko": "로토루아",
+      "name_en": "Rotorua",
+      "lat": -38.1368,
+      "lon": 176.2497,
+      "day": 4,
+      "highlight": "지열 지대, 마오리 문화 체험",
+      "description_ko": "땅에서 증기가 올라오는 지열 도시. 마오리 문화를 가까이서 체험할 수 있다.",
+      "food": [
+        {
+          "name": "Eat Streat",
+          "kind": "식당가",
+          "note": "식당이 모인 거리, 선택지가 다양"
+        },
+        {
+          "name": "Hāngi 디너 (Te Puia 등)",
+          "kind": "전통요리",
+          "note": "지열로 익히는 마오리 전통 요리 체험"
+        }
+      ]
+    },
+    {
+      "id": "hobbiton",
+      "name_ko": "호빗턴",
+      "name_en": "Hobbiton Movie Set, Matamata",
+      "lat": -37.8721,
+      "lon": 175.683,
+      "day": 5,
+      "highlight": "반지의 제왕 촬영지",
+      "description_ko": "'반지의 제왕', '호빗' 촬영지를 그대로 보존한 마을. 둥근 문 호빗 집과 정원이 그대로다.",
+      "food": [
+        {
+          "name": "The Green Dragon Inn",
+          "kind": "펍",
+          "note": "투어 마지막에 현지 맥주와 함께 쉬어 가는 곳"
+        }
+      ]
+    },
+    {
+      "id": "waitomo",
+      "name_ko": "와이토모",
+      "name_en": "Waitomo Caves",
+      "lat": -38.2606,
+      "lon": 175.1031,
+      "day": 6,
+      "highlight": "반딧불이 동굴",
+      "description_ko": "석회암 동굴 천장에 수천 마리 반딧불이가 별처럼 빛난다. 배를 타고 어둠 속을 지나간다.",
+      "food": [
+        {
+          "name": "Huhu Café",
+          "kind": "카페",
+          "note": "동굴 마을의 대표 카페"
+        }
+      ]
+    },
+    {
+      "id": "auckland",
+      "name_ko": "오클랜드",
+      "name_en": "Auckland",
+      "lat": -36.8485,
+      "lon": 174.7633,
+      "day": 7,
+      "highlight": "스카이타워, 항구, 화산 전망대",
+      "description_ko": "뉴질랜드 최대 도시. 항구와 수십 개의 화산 언덕이 있고, 스카이타워에서 도시를 내려다본다.",
+      "food": [
+        {
+          "name": "Auckland Fish Market",
+          "kind": "수산시장",
+          "note": "갓 잡은 해산물을 바로 먹는 곳"
+        },
+        {
+          "name": "The Depot Eatery",
+          "kind": "식당",
+          "note": "현지 셰프가 운영하는 인기 식당"
+        }
+      ]
+    },
+    {
+      "id": "boi",
+      "name_ko": "베이 오브 아일랜즈",
+      "name_en": "Bay of Islands (Paihia)",
+      "lat": -35.282,
+      "lon": 174.091,
+      "day": 8,
+      "highlight": "144개 섬, 돌고래 크루즈",
+      "description_ko": "144개 섬이 흩어진 아열대 해안. 돌고래 크루즈와 마오리 역사의 시작점이다.",
+      "food": [
+        {
+          "name": "Charlotte's Kitchen",
+          "kind": "식당",
+          "note": "파이히아 해변에 있는 해산물 중심 식당"
+        }
+      ]
+    },
+    {
+      "id": "reinga",
+      "name_ko": "케이프 레잉가",
+      "name_en": "Cape Reinga",
+      "lat": -34.4296,
+      "lon": 172.6806,
+      "day": 9,
+      "highlight": "태평양과 태즈먼해가 만나는 끝, 등대",
+      "description_ko": "마오리 신앙에서 영혼이 고향으로 돌아가는 곳. 두 바다가 만나는 지점에 등대가 서 있다.",
+      "food": [
+        {
+          "name": "Mangonui Fish Shop",
+          "kind": "피시앤칩스",
+          "note": "가는 길에 있는 부두 위 피시앤칩스로 유명"
+        }
+      ]
+    }
   ],
   "legs": [
-    {"from": "wlg", "to": "tongariro", "mode": "road"},
-    {"from": "tongariro", "to": "taupo", "mode": "road"},
-    {"from": "taupo", "to": "rotorua", "mode": "road"},
-    {"from": "rotorua", "to": "hobbiton", "mode": "road"},
-    {"from": "hobbiton", "to": "waitomo", "mode": "road"},
-    {"from": "waitomo", "to": "auckland", "mode": "road"},
-    {"from": "auckland", "to": "boi", "mode": "road"},
-    {"from": "boi", "to": "reinga", "mode": "road"}
+    {
+      "from": "wlg",
+      "to": "tongariro",
+      "mode": "road"
+    },
+    {
+      "from": "tongariro",
+      "to": "taupo",
+      "mode": "road"
+    },
+    {
+      "from": "taupo",
+      "to": "rotorua",
+      "mode": "road"
+    },
+    {
+      "from": "rotorua",
+      "to": "hobbiton",
+      "mode": "road"
+    },
+    {
+      "from": "hobbiton",
+      "to": "waitomo",
+      "mode": "road"
+    },
+    {
+      "from": "waitomo",
+      "to": "auckland",
+      "mode": "road"
+    },
+    {
+      "from": "auckland",
+      "to": "boi",
+      "mode": "road"
+    },
+    {
+      "from": "boi",
+      "to": "reinga",
+      "mode": "road"
+    }
   ],
-  "ending": "케이프 레잉가에서 지구본으로 줌아웃. 다음 여행지 예고."
+  "ending": "케이프 레잉가에서 지구본으로 줌아웃. 다음 여행지 예고.",
+  "food_note": "맛집은 유명도 기준 후보다. 영업 여부, 영업시간, 위치는 촬영 전에 구글 지도와 공식 정보로 확인할 것."
 }

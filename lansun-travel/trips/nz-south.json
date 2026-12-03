@@ -5,27 +5,246 @@
   "days": 12,
   "notes": "좌표는 대략값. 렌더링 전에 Earth Studio에서 눈으로 확인할 것. leg.mode가 road면 도로 경로를 따라 저공 비행, ferry/fly면 직선 비행.",
   "stops": [
-    {"id": "chc", "name_ko": "크라이스트처치", "name_en": "Christchurch", "lat": -43.5321, "lon": 172.6362, "day": 1, "highlight": "식물원, 리버 에이번, 재건된 도심"},
-    {"id": "tekapo", "name_ko": "테카포 호수", "name_en": "Lake Tekapo", "lat": -44.0046, "lon": 170.4770, "day": 2, "highlight": "터키석 빛 호수, 선한 목자 교회, 별 관측"},
-    {"id": "mtcook", "name_ko": "마운트 쿡", "name_en": "Aoraki / Mount Cook", "lat": -43.5950, "lon": 170.1418, "day": 3, "highlight": "후커 밸리 트랙, 빙하 호수"},
-    {"id": "wanaka", "name_ko": "와나카", "name_en": "Wanaka", "lat": -44.7032, "lon": 169.1321, "day": 4, "highlight": "That Wanaka Tree, 로이스 피크"},
-    {"id": "queenstown", "name_ko": "퀸스타운", "name_en": "Queenstown", "lat": -45.0312, "lon": 168.6626, "day": 5, "highlight": "와카티푸 호수, 번지, 곤돌라 전망"},
-    {"id": "milford", "name_ko": "밀포드 사운드", "name_en": "Milford Sound", "lat": -44.6414, "lon": 167.8974, "day": 7, "highlight": "피오르드 크루즈, 미터 피크"},
-    {"id": "franz", "name_ko": "프란츠 조셉", "name_en": "Franz Josef Glacier", "lat": -43.3892, "lon": 170.1833, "day": 9, "highlight": "빙하 트레킹, 서해안 우림"},
-    {"id": "arthurs", "name_ko": "아서스 패스", "name_en": "Arthur's Pass", "lat": -42.9400, "lon": 171.5640, "day": 10, "highlight": "알프스 횡단 도로, 케아 앵무새"},
-    {"id": "kaikoura", "name_ko": "카이코우라", "name_en": "Kaikoura", "lat": -42.4008, "lon": 173.6803, "day": 11, "highlight": "고래 관찰, 해안 도로, 랍스터"},
-    {"id": "picton", "name_ko": "픽턴", "name_en": "Picton", "lat": -41.2906, "lon": 174.0069, "day": 12, "highlight": "말버러 사운드, 북섬행 페리 출발"}
+    {
+      "id": "chc",
+      "name_ko": "크라이스트처치",
+      "name_en": "Christchurch",
+      "lat": -43.5321,
+      "lon": 172.6362,
+      "day": 1,
+      "highlight": "식물원, 리버 에이번, 재건된 도심",
+      "description_ko": "남섬의 관문 도시. 영국풍 건물과 에이번 강, 식물원이 어우러진 '정원 도시'로, 2011년 지진 이후 재건된 거리가 새롭게 살아나고 있다.",
+      "food": [
+        {
+          "name": "Riverside Market",
+          "kind": "푸드홀",
+          "note": "현지 식재료와 다양한 가게가 모인 시장형 푸드홀"
+        },
+        {
+          "name": "C1 Espresso",
+          "kind": "카페",
+          "note": "공기압 튜브로 샌드위치를 배달해 주는 걸로 유명한 카페"
+        }
+      ]
+    },
+    {
+      "id": "tekapo",
+      "name_ko": "테카포 호수",
+      "name_en": "Lake Tekapo",
+      "lat": -44.0046,
+      "lon": 170.477,
+      "day": 2,
+      "highlight": "터키석 빛 호수, 선한 목자 교회, 별 관측",
+      "description_ko": "빙하가 녹은 물의 미네랄 때문에 우윳빛 터키석 색을 띠는 호수. 밤에는 세계적인 별 관측지로 변한다.",
+      "food": [
+        {
+          "name": "Kohan Restaurant",
+          "kind": "일식",
+          "note": "근처 양식 연어로 만든 회와 초밥이 대표 메뉴"
+        }
+      ]
+    },
+    {
+      "id": "mtcook",
+      "name_ko": "마운트 쿡",
+      "name_en": "Aoraki / Mount Cook",
+      "lat": -43.595,
+      "lon": 170.1418,
+      "day": 3,
+      "highlight": "후커 밸리 트랙, 빙하 호수",
+      "description_ko": "뉴질랜드 최고봉 아오라키(3,724m) 아래 마을. 후커 밸리 트랙에서 빙하 호수와 설산을 가까이 본다.",
+      "food": [
+        {
+          "name": "Old Mountaineers' Café, Bar & Lodge",
+          "kind": "카페·식당",
+          "note": "등산가 콘셉트의 아늑한 식당, 마을 안에서 가장 알려진 곳"
+        }
+      ]
+    },
+    {
+      "id": "wanaka",
+      "name_ko": "와나카",
+      "name_en": "Wanaka",
+      "lat": -44.7032,
+      "lon": 169.1321,
+      "day": 4,
+      "highlight": "That Wanaka Tree, 로이스 피크",
+      "description_ko": "퀸스타운보다 한적한 호반 마을. 호수에 홀로 서 있는 'That Wanaka Tree'가 사진 명소다.",
+      "food": [
+        {
+          "name": "Big Fig",
+          "kind": "지중해식",
+          "note": "호수 마을에서 인기 있는 지중해풍 식당"
+        },
+        {
+          "name": "Patagonia Chocolates",
+          "kind": "디저트",
+          "note": "호숫가에 있는 초콜릿과 아이스크림 가게"
+        }
+      ]
+    },
+    {
+      "id": "queenstown",
+      "name_ko": "퀸스타운",
+      "name_en": "Queenstown",
+      "lat": -45.0312,
+      "lon": 168.6626,
+      "day": 5,
+      "highlight": "와카티푸 호수, 번지, 곤돌라 전망",
+      "description_ko": "와카티푸 호수와 리마커블스 산맥에 둘러싸인 어드벤처의 수도. 번지점프의 고향이기도 하다.",
+      "food": [
+        {
+          "name": "Fergburger",
+          "kind": "버거",
+          "note": "퀸스타운의 상징. 줄 서서 먹는 대형 수제버거"
+        },
+        {
+          "name": "Pedro's House of Lamb",
+          "kind": "양고기",
+          "note": "뉴질랜드 양고기 구이를 맛보기 좋은 곳"
+        }
+      ]
+    },
+    {
+      "id": "milford",
+      "name_ko": "밀포드 사운드",
+      "name_en": "Milford Sound",
+      "lat": -44.6414,
+      "lon": 167.8974,
+      "day": 7,
+      "highlight": "피오르드 크루즈, 미터 피크",
+      "description_ko": "빙하가 깎은 피오르드 절벽과 폭포, 바다에 비치는 미터 피크가 장관이다. 크루즈로 둘러보는 게 정석이다.",
+      "food": [
+        {
+          "name": "Pio Pio Café (Milford Sound Lodge)",
+          "kind": "카페",
+          "note": "주변에 식당이 거의 없어 도시락이나 간식을 챙겨 가는 게 안전"
+        },
+        {
+          "name": "Redcliff Café (테아나우)",
+          "kind": "식당",
+          "note": "가는 길 거점 도시에서 먹는 현지 식사"
+        }
+      ]
+    },
+    {
+      "id": "franz",
+      "name_ko": "프란츠 조셉",
+      "name_en": "Franz Josef Glacier",
+      "lat": -43.3892,
+      "lon": 170.1833,
+      "day": 9,
+      "highlight": "빙하 트레킹, 서해안 우림",
+      "description_ko": "서해안 우림 속에서 빙하가 바로 앞까지 내려오는 드문 곳. 헬기 투어와 빙하 트레킹이 인기다.",
+      "food": [
+        {
+          "name": "Monsoon Bar & Restaurant",
+          "kind": "식당",
+          "note": "빙하 마을에서 많이 찾는 식당"
+        }
+      ]
+    },
+    {
+      "id": "arthurs",
+      "name_ko": "아서스 패스",
+      "name_en": "Arthur's Pass",
+      "lat": -42.94,
+      "lon": 171.564,
+      "day": 10,
+      "highlight": "알프스 횡단 도로, 케아 앵무새",
+      "description_ko": "남알프스를 가로지르는 고갯길 마을. 산악 도로와 케아 앵무새가 볼거리다.",
+      "food": [
+        {
+          "name": "Wobbly Kea",
+          "kind": "카페",
+          "note": "고개 마을의 작은 카페. 간단한 식사와 커피"
+        }
+      ]
+    },
+    {
+      "id": "kaikoura",
+      "name_ko": "카이코우라",
+      "name_en": "Kaikoura",
+      "lat": -42.4008,
+      "lon": 173.6803,
+      "day": 11,
+      "highlight": "고래 관찰, 해안 도로, 랍스터",
+      "description_ko": "바다 바로 옆까지 설산이 닿는 해안 마을. 고래 관찰과 현지 랍스터(크레이피시)가 유명하다.",
+      "food": [
+        {
+          "name": "Nin's Bin",
+          "kind": "크레이피시",
+          "note": "길가 트럭에서 파는 크레이피시로 유명한 곳"
+        }
+      ]
+    },
+    {
+      "id": "picton",
+      "name_ko": "픽턴",
+      "name_en": "Picton",
+      "lat": -41.2906,
+      "lon": 174.0069,
+      "day": 12,
+      "highlight": "말버러 사운드, 북섬행 페리 출발",
+      "description_ko": "말버러 사운드의 관문 항구. 북섬행 페리가 여기서 출발한다. 주변은 와인과 홍합 산지다.",
+      "food": [
+        {
+          "name": "The Mussel Pot (Havelock)",
+          "kind": "해산물",
+          "note": "인근 하벨록은 '홍합의 수도'. 초록입홍합 요리로 유명"
+        }
+      ]
+    }
   ],
   "legs": [
-    {"from": "chc", "to": "tekapo", "mode": "road"},
-    {"from": "tekapo", "to": "mtcook", "mode": "road"},
-    {"from": "mtcook", "to": "wanaka", "mode": "road"},
-    {"from": "wanaka", "to": "queenstown", "mode": "road"},
-    {"from": "queenstown", "to": "milford", "mode": "road"},
-    {"from": "milford", "to": "franz", "mode": "road", "note": "퀸스타운 복귀 후 와나카, 하스트 패스 경유"},
-    {"from": "franz", "to": "arthurs", "mode": "road"},
-    {"from": "arthurs", "to": "kaikoura", "mode": "road", "note": "크라이스트처치 경유"},
-    {"from": "kaikoura", "to": "picton", "mode": "road"}
+    {
+      "from": "chc",
+      "to": "tekapo",
+      "mode": "road"
+    },
+    {
+      "from": "tekapo",
+      "to": "mtcook",
+      "mode": "road"
+    },
+    {
+      "from": "mtcook",
+      "to": "wanaka",
+      "mode": "road"
+    },
+    {
+      "from": "wanaka",
+      "to": "queenstown",
+      "mode": "road"
+    },
+    {
+      "from": "queenstown",
+      "to": "milford",
+      "mode": "road"
+    },
+    {
+      "from": "milford",
+      "to": "franz",
+      "mode": "road",
+      "note": "퀸스타운 복귀 후 와나카, 하스트 패스 경유"
+    },
+    {
+      "from": "franz",
+      "to": "arthurs",
+      "mode": "road"
+    },
+    {
+      "from": "arthurs",
+      "to": "kaikoura",
+      "mode": "road",
+      "note": "크라이스트처치 경유"
+    },
+    {
+      "from": "kaikoura",
+      "to": "picton",
+      "mode": "road"
+    }
   ],
-  "ending": "픽턴에서 페리를 타고 북섬으로. 다음 에피소드 예고."
+  "ending": "픽턴에서 페리를 타고 북섬으로. 다음 에피소드 예고.",
+  "food_note": "맛집은 유명도 기준 후보다. 영업 여부, 영업시간, 위치는 촬영 전에 구글 지도와 공식 정보로 확인할 것."
 }
