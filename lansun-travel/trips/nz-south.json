@@ -1,0 +1,31 @@
+{
+  "id": "nz-south",
+  "title_ko": "랜선여행 뉴질랜드 남섬 로드트립",
+  "episode": 1,
+  "days": 12,
+  "notes": "좌표는 대략값. 렌더링 전에 Earth Studio에서 눈으로 확인할 것. leg.mode가 road면 도로 경로를 따라 저공 비행, ferry/fly면 직선 비행.",
+  "stops": [
+    {"id": "chc", "name_ko": "크라이스트처치", "name_en": "Christchurch", "lat": -43.5321, "lon": 172.6362, "day": 1, "highlight": "식물원, 리버 에이번, 재건된 도심"},
+    {"id": "tekapo", "name_ko": "테카포 호수", "name_en": "Lake Tekapo", "lat": -44.0046, "lon": 170.4770, "day": 2, "highlight": "터키석 빛 호수, 선한 목자 교회, 별 관측"},
+    {"id": "mtcook", "name_ko": "마운트 쿡", "name_en": "Aoraki / Mount Cook", "lat": -43.5950, "lon": 170.1418, "day": 3, "highlight": "후커 밸리 트랙, 빙하 호수"},
+    {"id": "wanaka", "name_ko": "와나카", "name_en": "Wanaka", "lat": -44.7032, "lon": 169.1321, "day": 4, "highlight": "That Wanaka Tree, 로이스 피크"},
+    {"id": "queenstown", "name_ko": "퀸스타운", "name_en": "Queenstown", "lat": -45.0312, "lon": 168.6626, "day": 5, "highlight": "와카티푸 호수, 번지, 곤돌라 전망"},
+    {"id": "milford", "name_ko": "밀포드 사운드", "name_en": "Milford Sound", "lat": -44.6414, "lon": 167.8974, "day": 7, "highlight": "피오르드 크루즈, 미터 피크"},
+    {"id": "franz", "name_ko": "프란츠 조셉", "name_en": "Franz Josef Glacier", "lat": -43.3892, "lon": 170.1833, "day": 9, "highlight": "빙하 트레킹, 서해안 우림"},
+    {"id": "arthurs", "name_ko": "아서스 패스", "name_en": "Arthur's Pass", "lat": -42.9400, "lon": 171.5640, "day": 10, "highlight": "알프스 횡단 도로, 케아 앵무새"},
+    {"id": "kaikoura", "name_ko": "카이코우라", "name_en": "Kaikoura", "lat": -42.4008, "lon": 173.6803, "day": 11, "highlight": "고래 관찰, 해안 도로, 랍스터"},
+    {"id": "picton", "name_ko": "픽턴", "name_en": "Picton", "lat": -41.2906, "lon": 174.0069, "day": 12, "highlight": "말버러 사운드, 북섬행 페리 출발"}
+  ],
+  "legs": [
+    {"from": "chc", "to": "tekapo", "mode": "road"},
+    {"from": "tekapo", "to": "mtcook", "mode": "road"},
+    {"from": "mtcook", "to": "wanaka", "mode": "road"},
+    {"from": "wanaka", "to": "queenstown", "mode": "road"},
+    {"from": "queenstown", "to": "milford", "mode": "road"},
+    {"from": "milford", "to": "franz", "mode": "road", "note": "퀸스타운 복귀 후 와나카, 하스트 패스 경유"},
+    {"from": "franz", "to": "arthurs", "mode": "road"},
+    {"from": "arthurs", "to": "kaikoura", "mode": "road", "note": "크라이스트처치 경유"},
+    {"from": "kaikoura", "to": "picton", "mode": "road"}
+  ],
+  "ending": "픽턴에서 페리를 타고 북섬으로. 다음 에피소드 예고."
+}
