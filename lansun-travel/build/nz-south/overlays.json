@@ -1,0 +1,157 @@
+[
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0000.00_intro.png",
+  "t0": 1.0,
+  "t1": 7.5
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0008.00_stop_chc.png",
+  "t0": 8.5,
+  "t1": 41.536
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0008.00_food_chc.png",
+  "t0": 23.436,
+  "t1": 41.536
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0042.04_travel_chc_tekapo.png",
+  "t0": 42.336,
+  "t1": 56.794
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0057.09_stop_tekapo.png",
+  "t0": 57.594,
+  "t1": 79.303
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0057.09_food_tekapo.png",
+  "t0": 68.894,
+  "t1": 79.303
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0079.80_travel_tekapo_mtcook.png",
+  "t0": 80.103,
+  "t1": 89.503
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0089.80_stop_mtcook.png",
+  "t0": 90.303,
+  "t1": 116.194
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0089.80_food_mtcook.png",
+  "t0": 102.148,
+  "t1": 116.194
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0116.69_travel_mtcook_wanaka.png",
+  "t0": 116.994,
+  "t1": 129.755
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0130.06_stop_wanaka.png",
+  "t0": 130.555,
+  "t1": 157.592
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0130.06_food_wanaka.png",
+  "t0": 142.037,
+  "t1": 157.592
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0158.09_travel_wanaka_queenstown.png",
+  "t0": 158.392,
+  "t1": 167.792
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0168.09_stop_queenstown.png",
+  "t0": 168.592,
+  "t1": 195.992
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0168.09_food_queenstown.png",
+  "t0": 179.347,
+  "t1": 195.992
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0196.49_travel_queenstown_milford.png",
+  "t0": 196.792,
+  "t1": 206.192
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0206.49_stop_milford.png",
+  "t0": 206.992,
+  "t1": 240.392
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0206.49_food_milford.png",
+  "t0": 219.019,
+  "t1": 240.392
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0240.89_travel_milford_franz.png",
+  "t0": 241.192,
+  "t1": 258.08
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0258.38_stop_franz.png",
+  "t0": 258.88,
+  "t1": 280.044
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0258.38_food_franz.png",
+  "t0": 269.635,
+  "t1": 280.044
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0280.54_travel_franz_arthurs.png",
+  "t0": 280.844,
+  "t1": 292.375
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0292.68_stop_arthurs.png",
+  "t0": 293.175,
+  "t1": 311.975
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0292.68_food_arthurs.png",
+  "t0": 302.657,
+  "t1": 311.975
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0312.48_travel_arthurs_kaikoura.png",
+  "t0": 312.775,
+  "t1": 327.33
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0327.63_stop_kaikoura.png",
+  "t0": 328.13,
+  "t1": 348.203
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0327.63_food_kaikoura.png",
+  "t0": 339.066,
+  "t1": 348.203
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0348.70_travel_kaikoura_picton.png",
+  "t0": 349.003,
+  "t1": 360.722
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0361.02_stop_picton.png",
+  "t0": 361.522,
+  "t1": 383.776
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/0361.02_food_picton.png",
+  "t0": 371.549,
+  "t1": 383.776
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-south/overlays/attribution.png",
+  "t0": 0,
+  "t1": 392.276
+ }
+]

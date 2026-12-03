@@ -1,0 +1,5 @@
+build/*/overlays/
+build/*/*.mp4
+build/*/frames/
+*.mp4
+__pycache__/

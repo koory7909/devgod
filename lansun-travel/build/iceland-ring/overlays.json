@@ -1,0 +1,137 @@
+[
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0000.00_intro.png",
+  "t0": 1.0,
+  "t1": 7.5
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0008.00_stop_rvk.png",
+  "t0": 8.5,
+  "t1": 29.845
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0008.00_food_rvk.png",
+  "t0": 18.345,
+  "t1": 29.845
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0030.34_travel_rvk_thingvellir.png",
+  "t0": 30.645,
+  "t1": 40.045
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0040.34_stop_thingvellir.png",
+  "t0": 40.845,
+  "t1": 53.955
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0054.45_travel_thingvellir_gullfoss.png",
+  "t0": 54.755,
+  "t1": 64.155
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0064.45_stop_gullfoss.png",
+  "t0": 64.955,
+  "t1": 84.664
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0064.45_food_gullfoss.png",
+  "t0": 75.71,
+  "t1": 84.664
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0085.16_travel_gullfoss_seljalandsfoss.png",
+  "t0": 85.464,
+  "t1": 94.864
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0095.16_stop_seljalandsfoss.png",
+  "t0": 95.664,
+  "t1": 114.464
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0095.16_food_seljalandsfoss.png",
+  "t0": 104.419,
+  "t1": 114.464
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0114.96_travel_seljalandsfoss_vik.png",
+  "t0": 115.264,
+  "t1": 124.664
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0124.96_stop_vik.png",
+  "t0": 125.464,
+  "t1": 142.082
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0124.96_food_vik.png",
+  "t0": 134.219,
+  "t1": 142.082
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0142.58_travel_vik_jokulsarlon.png",
+  "t0": 142.882,
+  "t1": 156.067
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0156.37_stop_jokulsarlon.png",
+  "t0": 156.867,
+  "t1": 178.212
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0156.37_food_jokulsarlon.png",
+  "t0": 168.167,
+  "t1": 178.212
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0178.71_travel_jokulsarlon_myvatn.png",
+  "t0": 179.012,
+  "t1": 193.245
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0193.54_stop_myvatn.png",
+  "t0": 194.045,
+  "t1": 214.664
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0193.54_food_myvatn.png",
+  "t0": 204.254,
+  "t1": 214.664
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0215.16_travel_myvatn_akureyri.png",
+  "t0": 215.464,
+  "t1": 224.864
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0225.16_stop_akureyri.png",
+  "t0": 225.664,
+  "t1": 244.282
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0225.16_food_akureyri.png",
+  "t0": 235.509,
+  "t1": 244.282
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0244.78_travel_akureyri_kirkjufell.png",
+  "t0": 245.082,
+  "t1": 263.205
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0263.50_stop_kirkjufell.png",
+  "t0": 264.005,
+  "t1": 284.987
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/0263.50_food_kirkjufell.png",
+  "t0": 274.578,
+  "t1": 284.987
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/iceland-ring/overlays/attribution.png",
+  "t0": 0,
+  "t1": 293.487
+ }
+]

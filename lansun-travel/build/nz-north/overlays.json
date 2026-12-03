@@ -1,0 +1,142 @@
+[
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0000.00_intro.png",
+  "t0": 1.0,
+  "t1": 7.5
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0008.00_stop_wlg.png",
+  "t0": 8.5,
+  "t1": 33.173
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0008.00_food_wlg.png",
+  "t0": 19.8,
+  "t1": 33.173
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0033.67_travel_wlg_tongariro.png",
+  "t0": 33.973,
+  "t1": 51.763
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0052.06_stop_tongariro.png",
+  "t0": 52.563,
+  "t1": 73.182
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0052.06_food_tongariro.png",
+  "t0": 63.499,
+  "t1": 73.182
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0073.68_travel_tongariro_taupo.png",
+  "t0": 73.982,
+  "t1": 83.382
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0083.68_stop_taupo.png",
+  "t0": 84.182,
+  "t1": 108.309
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0083.68_food_taupo.png",
+  "t0": 93.3,
+  "t1": 108.309
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0108.81_travel_taupo_rotorua.png",
+  "t0": 109.109,
+  "t1": 118.509
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0118.81_stop_rotorua.png",
+  "t0": 119.309,
+  "t1": 143.618
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0118.81_food_rotorua.png",
+  "t0": 128.609,
+  "t1": 143.618
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0144.12_travel_rotorua_hobbiton.png",
+  "t0": 144.418,
+  "t1": 153.818
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0154.12_stop_hobbiton.png",
+  "t0": 154.618,
+  "t1": 175.6
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0154.12_food_hobbiton.png",
+  "t0": 165.191,
+  "t1": 175.6
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0176.10_travel_hobbiton_waitomo.png",
+  "t0": 176.4,
+  "t1": 185.8
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0186.10_stop_waitomo.png",
+  "t0": 186.6,
+  "t1": 204.127
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0186.10_food_waitomo.png",
+  "t0": 196.809,
+  "t1": 204.127
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0204.63_travel_waitomo_auckland.png",
+  "t0": 204.927,
+  "t1": 218.32
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0218.62_stop_auckland.png",
+  "t0": 219.12,
+  "t1": 245.429
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0218.62_food_auckland.png",
+  "t0": 229.875,
+  "t1": 245.429
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0245.93_travel_auckland_boi.png",
+  "t0": 246.229,
+  "t1": 260.847
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0261.15_stop_boi.png",
+  "t0": 261.647,
+  "t1": 283.174
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0261.15_food_boi.png",
+  "t0": 272.038,
+  "t1": 283.174
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0283.67_travel_boi_reinga.png",
+  "t0": 283.974,
+  "t1": 297.366
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0297.67_stop_reinga.png",
+  "t0": 298.166,
+  "t1": 319.329
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/0297.67_food_reinga.png",
+  "t0": 308.739,
+  "t1": 319.329
+ },
+ {
+  "file": "/home/user/devgod/lansun-travel/build/nz-north/overlays/attribution.png",
+  "t0": 0,
+  "t1": 327.829
+ }
+]
