@@ -32,7 +32,7 @@ DEFAULT_CFG = {
     "orbit_deg": 70,
     "max_turn_deg_per_sec": 25,
     "drive_kmh": 65,
-    "attribution": "Google Earth",
+    "attribution": "",           # Earth Studio가 렌더 시 출처를 자동으로 새겨 넣는다. 다른 소스를 쓸 때만 입력
     "font": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
     "sub_font_name": "WenQuanYi Zen Hei",
 }
@@ -411,12 +411,13 @@ def step_overlays(trip, tl, cfg, bdir):
             panel(d, (int((W - tw) / 2 - 60 * sc), int(H * 0.72), int((W + tw) / 2 + 60 * sc), int(H * 0.72 + 140 * sc)))
             d.text(((W - tw) / 2, H * 0.72 + 28 * sc), txt, font=f, fill=(255, 255, 255, 255))
             save(img, f"{sg['start']:07.2f}_intro.png", sg["start"] + 1.0, sg["end"] - 0.5)
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    f = font(24)
-    tw = d.textlength(cfg["attribution"], font=f)
-    d.text((W - tw - 40 * sc, H - 54 * sc), cfg["attribution"], font=f, fill=(255, 255, 255, 220))
-    save(img, "attribution.png", 0, tl["total"])
+    if cfg["attribution"]:
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        f = font(24)
+        tw = d.textlength(cfg["attribution"], font=f)
+        d.text((W - tw - 40 * sc, H - 54 * sc), cfg["attribution"], font=f, fill=(255, 255, 255, 220))
+        save(img, "attribution.png", 0, tl["total"])
     save_json(os.path.join(bdir, "overlays.json"), files)
     print(f"  [오버레이] {len(files)}장")
     return files
