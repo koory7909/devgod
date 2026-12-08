@@ -1,14 +1,14 @@
 :root {
   --navy: #002153;
   --navy-2: #204790;
-  --blue: #1e7be0;
+  --blue: #1668c2;
   --sky: #eaf3fc;
   --gray: #f2f4f7;
   --dark: #1a1d24;
   --text: #1b2230;
   --muted: #5b6577;
   --line: #dde3ec;
-  --red: #d64541;
+  --red: #b3261e;
   --radius: 16px;
 }
 
@@ -322,7 +322,7 @@ html { scroll-padding-top: 120px; }
 
 /* ===== 밝은 톤 (v6): 남색 면을 흰색 · 파스텔로 ===== */
 .header-call { background: var(--blue); border-color: var(--blue); }
-.header-call:hover { background: #1668c2; border-color: #1668c2; }
+.header-call:hover { background: #11589f; border-color: #11589f; }
 .menu { background: #fff; border-top: 1px solid var(--line); }
 .menu a { color: var(--muted); }
 .menu a:hover { color: var(--blue); }
@@ -368,19 +368,19 @@ html { scroll-padding-top: 120px; }
 .cn-c3 { background: #ecf8f1; border-color: #d3efe0; }
 .cn-c4 { background: #fff5ea; border-color: #f7e2c8; }
 .cn-step .cn-no { font-size: 4.2rem; font-weight: 900; line-height: 1; color: var(--blue); opacity: .9; margin: auto 0 18px; }
-.cn-c3 .cn-label, .cn-c3 .cn-no { color: #1f9d5c; }
-.cn-c4 .cn-label, .cn-c4 .cn-no { color: #d9772b; }
+.cn-c3 .cn-label, .cn-c3 .cn-no { color: #17784a; }
+.cn-c4 .cn-label, .cn-c4 .cn-no { color: #a8530f; }
 .cn-step .cn-text { margin-bottom: auto; }
 .cn-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .cn-check li { position: relative; background: var(--gray); border-radius: 14px; padding: 13px 14px 13px 44px; font-weight: 500; line-height: 1.5; }
 .cn-check li::before { content: '✓'; position: absolute; left: 16px; top: 12px; color: var(--blue); font-weight: 900; }
 .cn-notes { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
 .cn-notes li { line-height: 1.6; }
-.cn-cta { background: linear-gradient(160deg, #2f8cf0 0%, #1e6fd0 100%); border: 0; color: #fff; }
-.cn-cta .cn-label { color: #cfe5ff; }
+.cn-cta { background: linear-gradient(160deg, #1d6dcc 0%, #1659ab 100%); border: 0; color: #fff; }
+.cn-cta .cn-label { color: #eef5ff; }
 .cn-cta h2 { color: #fff; }
-.cn-cta .cn-text { color: #e6f1ff; }
-.cn-cta .cn-count { background: rgba(255,255,255,.2); color: #fff; }
+.cn-cta .cn-text { color: #f3f8ff; }
+.cn-cta .cn-count { background: rgba(0,33,83,.35); color: #fff; }
 .cn-btns { margin-top: auto; display: grid; gap: 10px; }
 .cn-btn { background: #fff; color: var(--blue); border-color: #fff; padding: 14px 20px; }
 .cn-btn:hover { background: var(--sky); border-color: var(--sky); }
